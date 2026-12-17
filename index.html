@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VANAMEKU PRO - Manajemen Tambak Vaname</title>
+<title>VANAMEKU PRO MAX - Manajemen Tambak Vaname</title>
 <style>
   *{box-sizing:border-box;font-family:Arial,sans-serif}
   body{margin:0;background:#eef6ff;color:#222;padding-bottom:50px}
-  header{background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;padding:22px 15px;text-align:center}
-  header h1{margin:0;font-size:28px} header p{margin:5px 0 0;opacity:.9}
-  .container{max-width:1000px;margin:auto;padding:12px}
+  header{background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;padding:18px 15px;text-align:center}
+  header h1{margin:0;font-size:26px} header p{margin:5px 0 0;opacity:.9}
+  .container{max-width:1050px;margin:auto;padding:12px}
   .card{background:#fff;border-radius:14px;padding:16px;margin-top:14px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
   .card h2{margin-top:0;color:#0284c7;font-size:19px}
-  .daftar-kolam{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin:14px 0}
+  .daftar-kolam{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px;margin:14px 0}
   .label-kolam{color:#fff;border-radius:8px;padding:14px 10px;text-align:center;font-weight:bold;cursor:pointer;position:relative;box-shadow:0 3px 8px rgba(0,0,0,.15)}
   .label-kolam small{display:block;font-weight:normal;font-size:12px;margin-top:4px}
   .label-kolam.aktif{outline:3px solid #111;transform:scale(1.03)}
@@ -27,18 +27,44 @@
   label{font-weight:bold;font-size:13px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
   .info-box{background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;padding:12px;margin:10px 0}
-  .warn{background:#fef3c7;border:1px solid #fde68a}.danger{background:#fee2e2;border:1px solid #fecaca}
-  .ok{background:#dcfce7;border:1px solid #bbf7d0}
+  .warn{background:#fef3c7;border:1px solid #fde68a}.danger{background:#fee2e2;border:1px solid #fecaca}.ok{background:#dcfce7;border:1px solid #bbf7d0}
+  .petugas-box{background:#fffbeb;border:2px solid #fde68a;border-radius:12px;padding:12px;margin:12px 0}
   .hapus-kolam{position:absolute;top:2px;right:7px;font-size:18px;cursor:pointer}
   table{width:100%;border-collapse:collapse;font-size:13px} th,td{border:1px solid #ddd;padding:7px;text-align:center} th{background:#0284c7;color:#fff}
-  canvas{width:100%;max-height:240px;background:#f8fafc;border-radius:10px;border:1px solid #e2e8f0}
+  canvas{width:100%;max-height:220px;background:#f8fafc;border-radius:10px;border:1px solid #e2e8f0}
   .bahaya{background:#fff1f2;border-left:5px solid #ef4444}
+  .task{display:flex;gap:10px;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;padding:10px;border-radius:10px;margin:6px 0}
+  .task.done{background:#dcfce7;text-decoration:line-through;opacity:.8}
+  .task input{width:auto;margin:0}
+  img.bukti{width:70px;height:70px;object-fit:cover;border-radius:8px;border:1px solid #ccc}
+  /* LOGIN */
+  #loginScreen{position:fixed;inset:0;background:#0284c7;display:flex;align-items:center;justify-content:center;z-index:9999;padding:20px}
+  #loginBox{background:#fff;border-radius:16px;padding:25px;width:100%;max-width:360px;text-align:center}
+  #loginBox h1{margin:0;color:#0284c7}
   @media(max-width:600px){.grid2,.grid3{grid-template-columns:1fr}}
+  @media print{ body *{visibility:hidden} #laporanPrint, #laporanPrint *{visibility:visible} #laporanPrint{position:absolute;top:0;left:0;width:100%;padding:20px;background:#fff} }
 </style>
 </head>
 <body>
-<header><h1>🦐 VANAMEKU PRO</h1><p>Manajemen Tambak Udang Vaname - Skala Panjang</p></header>
+
+<!-- 8. LOGIN PIN -->
+<div id="loginScreen">
+  <div id="loginBox">
+    <h1>🦐 VANAMEKU PRO MAX</h1>
+    <p>Masukkan PIN Petugas untuk buka aplikasi</p>
+    <input type="password" id="inputPin" placeholder="PIN: 1234" maxlength="6" style="text-align:center;font-size:22px;letter-spacing:5px">
+    <button class="btn btn-tambah" onclick="cekPin()">🔓 Buka Aplikasi</button>
+    <p style="font-size:13px"><a href="#" onclick="lupaPin()">Lupa PIN? Reset (butuh konfirmasi)</a></p>
+    <p style="font-size:12px;color:#888">PIN awal: <b>1234</b> | Ganti PIN di menu bawah</p>
+  </div>
+</div>
+
+<header><h1>🦐 VANAMEKU PRO MAX</h1><p>Manajemen Tambak Udang Vaname - Lengkap Jangka Panjang</p>
+<div style="margin-top:10px"><button class="btn btn-kecil" onclick="gantiPin()">🔑 Ganti PIN</button> <button class="btn btn-kecil" onclick="kunciApp()">🔒 Kunci</button> <button class="btn btn-kecil" onclick="cetakLaporan()">🖨️ Laporan Harian Hari Ini</button></div></header>
+
 <div class="container">
+  <!-- 7. PENGINGAT -->
+  <div class="card" style="border:2px solid #f59e0b"><h2>🔔 Pengingat Otomatis</h2><div id="pengingat"></div></div>
 
   <!-- KOLAM -->
   <div class="card">
@@ -50,166 +76,179 @@
       <button class="btn btn-export" onclick="exportData()">⬇️ Export Backup</button>
       <button class="btn btn-import" onclick="document.getElementById('fileImport').click()">⬆️ Import Backup</button>
       <input type="file" id="fileImport" hidden accept=".json" onchange="importData(event)">
-      <button class="btn btn-hapus" onclick="resetSemua()">🔄 Reset Semua Data</button>
+      <button class="btn btn-hapus" onclick="resetSemua()">🔄 Reset Semua</button>
     </div>
   </div>
 
-  <!-- DETAIL KOLAM -->
+  <!-- DETAIL + PETUGAS + SIKLUS -->
   <div class="card">
-    <h2>✏️ Detail Kolam: <span id="namaJudul">-</span></h2>
+    <h2>✏️ Detail Kolam: <span id="namaJudul">-</span> | <span id="siklusJudul"></span></h2>
     <div id="notifKolam"></div>
+    <div class="petugas-box">
+      <h3>👥 Petugas Kolam Ini</h3>
+      <div class="grid3">
+        <div><label>👤 Feeder / Petugas Kolam</label><input id="inFeeder" placeholder="Budi"></div>
+        <div><label>📏 Petugas Sampling</label><input id="inPetugasSampling" placeholder="Andi"></div>
+        <div><label>📝 Petugas Pencatat</label><input id="inPencatat" placeholder="Rudi"></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-kecil" onclick="tutupSiklus()">🏁 Tutup Siklus & Panen (Simpan ke Riwayat)</button><button class="btn btn-kecil" onclick="mulaiSiklusBaru()">🆕 Mulai Siklus Baru</button></div>
+      <p style="font-size:12px">Riwayat Siklus: <span id="riwayatSiklus"></span></p>
+    </div>
     <div class="grid3">
       <div><label>Nama Kolam</label><input id="inNama"></div>
       <div><label>Tanggal Tebar</label><input type="date" id="inTgl"></div>
       <div><label>Status</label><select id="inStatus"><option value="sehat">🟢 Sehat</option><option value="persiapan">🟡 Persiapan</option><option value="sakit">🔴 Sakit</option><option value="kosong">⚪ Kosong</option><option value="panen">🟣 Siap Panen</option></select></div>
     </div>
     <div class="grid3">
-      <div><label>DOC (Hari)</label><input type="number" id="inDoc" oninput="hitungSemua()"></div>
+      <div><label>DOC</label><input type="number" id="inDoc" oninput="hitungSemua()"></div>
       <div><label>Tebar Awal (ekor)</label><input type="number" id="inTebar" oninput="hitungSemua()"></div>
-      <div><label>SR / Survival (%)</label><input type="number" id="inSR" oninput="hitungSemua()"></div>
+      <div><label>SR (%)</label><input type="number" id="inSR" oninput="hitungSemua()"></div>
     </div>
     <div class="grid3">
-      <div><label>ABW / Berat Rata-rata (gram)</label><input type="number" step="0.1" id="inABW" oninput="hitungSemua()"></div>
-      <div><label>Size (ekor/kg) - Otomatis</label><input type="number" id="inSize" readonly></div>
-      <div><label>Biomassa (kg) - Otomatis</label><input type="number" id="inBiomassa" readonly></div>
+      <div><label>ABW (gram)</label><input type="number" step="0.1" id="inABW" oninput="hitungSemua()"></div>
+      <div><label>Size (otomatis)</label><input id="inSize" readonly></div>
+      <div><label>Biomassa kg (otomatis)</label><input id="inBiomassa" readonly></div>
     </div>
     <div class="grid3">
       <div><label>Pakan / Hari (kg)</label><input type="number" step="0.1" id="inPakan" oninput="hitungSemua()"></div>
-      <div><label>Harga Pakan /kg (Rp)</label><input type="number" id="inHargaPakan" value="18000" oninput="hitungSemua()"></div>
-      <div><label>Harga Jual /kg (Rp)</label><input type="number" id="inHargaJual" value="55000" oninput="hitungSemua()"></div>
+      <div><label>Harga Pakan /kg</label><input type="number" id="inHargaPakan" oninput="hitungSemua()"></div>
+      <div><label>Harga Jual /kg</label><input type="number" id="inHargaJual" oninput="hitungSemua()"></div>
     </div>
-
     <div class="info-box" id="hasilHitung"></div>
-
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn btn-simpan" onclick="simpanKolam()">💾 Simpan Kolam</button>
-      <button class="btn btn-hapus" onclick="hapusKolam()">🗑️ Hapus Kolam</button>
-      <button class="btn btn-kecil" onclick="tambahSampling()">📏 + Tambah Sampling Hari Ini</button>
-    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-simpan" onclick="simpanKolam()">💾 Simpan Kolam + Petugas</button><button class="btn btn-hapus" onclick="hapusKolam()">🗑️ Hapus Kolam</button><button class="btn btn-kecil" onclick="tambahSampling()">📏 + Sampling</button></div>
   </div>
 
-  <!-- GRAFIK + JADWAL PAKAN -->
+  <!-- 5. CHECKLIST TUGAS -->
   <div class="card">
-    <h2>📈 Grafik Pertumbuhan & Jadwal Pakan</h2>
-    <canvas id="grafik" width="800" height="240"></canvas>
-    <div class="info-box" id="jadwalPakan"></div>
-    <p style="font-size:13px;color:#555">Tips: Sampling tiap 7 hari agar grafik akurat. ABW naik normal 0.2 - 0.4 gram/hari di DOC 30-70.</p>
+    <h2>✅ Checklist Tugas Harian - <span id="judulTugas"></span></h2>
+    <div class="grid2"><input id="tugasBaru" placeholder="Contoh: Sipon kolam, cek anco, ganti air 10%"><button class="btn btn-simpan" onclick="tambahTugas()">+ Tambah Tugas</button></div>
+    <div id="listTugas"></div>
+    <p style="font-size:12px;color:#666">Tugas dicentang oleh petugas yang mengerjakan. Jangan dihapus kalau belum dikerjakan.</p>
   </div>
 
-  <!-- KUALITAS AIR -->
-  <div class="card">
-    <h2>💧 Catatan Kualitas Air</h2>
-    <div class="grid3">
-      <div><label>pH (7.5 - 8.5)</label><input type="number" step="0.1" id="airPh"></div>
-      <div><label>DO (> 4)</label><input type="number" step="0.1" id="airDo"></div>
-      <div><label>Suhu °C (28-31)</label><input type="number" step="0.1" id="airSuhu"></div>
-    </div>
-    <div class="grid2">
-      <div><label>Alkalinitas</label><input type="number" id="airAlk"></div>
-      <div><label>Catatan</label><input id="airCatatan" placeholder="Contoh: Air keruh, tambah probiotik"></div>
-    </div>
+  <!-- GRAFIK + SAMPLING -->
+  <div class="card"><h2>📈 Grafik Pertumbuhan</h2><canvas id="grafik" width="800" height="220"></canvas><div class="info-box" id="jadwalPakan"></div>
+  <div style="overflow-x:auto"><table><thead><tr><th>Tanggal</th><th>DOC</th><th>ABW</th><th>Size</th><th>Sampling</th><th>Pencatat</th><th></th></tr></thead><tbody id="tabelSampling"></tbody></table></div></div>
+
+  <!-- 3. STOK GUDANG -->
+  <div class="card"><h2>📦 Stok Gudang</h2>
+    <div class="grid3"><input id="stokNama" placeholder="Nama barang: Pakan, Probiotik, Kapur"><input type="number" id="stokJumlah" placeholder="Jumlah"><select id="stokSatuan"><option>kg</option><option>karung</option><option>liter</option><option>botol</option><option>sak</option></select></div>
+    <button class="btn btn-simpan" onclick="tambahStok()">+ Tambah / Update Stok</button>
+    <div style="overflow-x:auto;margin-top:10px"><table><thead><tr><th>Barang</th><th>Stok</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="tabelStok"></tbody></table></div>
+    <p style="font-size:12px">Kalau stok pakan &lt; 50 kg, akan muncul di Pengingat.</p></div>
+
+  <!-- 4. KEMATIAN + 9. FOTO -->
+  <div class="card"><h2>💀 Catatan Kematian / Penyakit + Foto Bukti</h2>
+    <div class="grid3"><input type="number" id="matiJumlah" placeholder="Jumlah mati (ekor)"><input id="matiGejala" placeholder="Gejala: bintik putih, lemas"><input id="matiTindakan" placeholder="Tindakan: sipon, probiotik"></div>
+    <label>📸 Foto Bukti (Udang mati / Anco / Air)</label><input type="file" id="fotoBukti" accept="image/*" onchange="previewFoto(event)">
+    <div id="previewFotoWrap"></div>
+    <button class="btn btn-simpan" onclick="simpanKematian()">💾 Simpan Catatan Kematian</button>
+    <div style="overflow-x:auto;margin-top:10px"><table><thead><tr><th>Tanggal</th><th>Mati</th><th>Gejala</th><th>Tindakan</th><th>Foto</th><th>Petugas</th><th></th></tr></thead><tbody id="tabelMati"></tbody></table></div></div>
+
+  <!-- AIR -->
+  <div class="card"><h2>💧 Catatan Kualitas Air</h2>
+    <div class="grid3"><div><label>pH</label><input type="number" step="0.1" id="airPh"></div><div><label>DO</label><input type="number" step="0.1" id="airDo"></div><div><label>Suhu</label><input type="number" step="0.1" id="airSuhu"></div></div>
+    <div class="grid2"><input id="airAlk" placeholder="Alkalinitas"><input id="airCatatan" placeholder="Catatan air"></div>
     <button class="btn btn-simpan" onclick="simpanAir()">💧 Simpan Cek Air</button>
-    <div style="overflow-x:auto;margin-top:10px"><table><thead><tr><th>Tanggal</th><th>pH</th><th>DO</th><th>Suhu</th><th>Alk</th><th>Catatan</th><th></th></tr></thead><tbody id="tabelAir"></tbody></table></div>
-  </div>
+    <div style="overflow-x:auto;margin-top:10px"><table><thead><tr><th>Tanggal</th><th>pH</th><th>DO</th><th>Suhu</th><th>Catatan</th><th>Pencatat</th><th></th></tr></thead><tbody id="tabelAir"></tbody></table></div></div>
 
-  <!-- PENYAKIT -->
-  <div class="card bahaya">
-    <h2>🦠 Panduan Penyakit Cepat</h2>
-    <p><b>WSSV:</b> Bintik putih, mati massal -> Panen darurat, tidak ada obat.</p>
-    <p><b>AHPND:</b> DOC 10-30 mati, usus kosong -> Kolam bersih, probiotik, jangan overfeeding.</p>
-    <p><b>EHP:</b> Kerdil, FCR tinggi -> Benur bebas EHP.</p>
-    <p><b>WFD:</b> Berak putih -> Kurangi pakan 30-50%, sipon, vitamin C.</p>
-    <p><b>Vibriosis:</b> Badan merah, cangkang lunak -> Dolomit + probiotik + perbaiki air.</p>
-  </div>
-
-  <div class="card" style="text-align:center;font-weight:bold;background:#ecfdf5">📋 Target Ideal: SR > 80% | FCR 1.2 - 1.4 | Panen DOC 90-120 | Size 30-50</div>
+  <div class="card bahaya"><h2>🦠 Panduan Penyakit Cepat</h2><p><b>WSSV:</b> Bintik putih, mati massal -> Panen darurat. <b>AHPND:</b> DOC 10-30 mati -> Probiotik, jangan overfeeding. <b>EHP:</b> Kerdil -> Benur bebas EHP. <b>WFD:</b> Berak putih -> Kurangi pakan 30-50%, vitamin C. <b>Vibriosis:</b> Badan merah -> Dolomit + probiotik.</p></div>
 </div>
 
+<!-- 6. LAPORAN PRINT -->
+<div id="laporanPrint" style="display:none"></div>
+
 <script>
-let defaultKolam = [
-  {nama:"KOLAM 1", tgl:"2026-11-01", doc:46, tebar:100000, sr:85, abw:12.5, pakan:25, hargaPakan:18000, hargaJual:55000, status:"sehat", sampling:[{doc:10,abw:1},{doc:20,abw:3},{doc:30,abw:6},{doc:40,abw:10},{doc:46,abw:12.5}], air:[]},
-  {nama:"KOLAM 2", tgl:"2026-11-15", doc:32, tebar:80000, sr:88, abw:8, pakan:18, hargaPakan:18000, hargaJual:55000, status:"sehat", sampling:[{doc:10,abw:1},{doc:20,abw:3.5},{doc:32,abw:8}], air:[]},
-  {nama:"KOLAM 3", tgl:"", doc:0, tebar:0, sr:0, abw:0, pakan:0, hargaPakan:18000, hargaJual:55000, status:"persiapan", sampling:[], air:[]}
-];
-let kolams = JSON.parse(localStorage.getItem('vanameku_pro') || JSON.stringify(defaultKolam));
-let terpilih = 0;
-function simpanKeStorage(){ localStorage.setItem('vanameku_pro', JSON.stringify(kolams)); }
-function formatRp(n){ return "Rp " + Math.round(n).toLocaleString('id-ID'); }
+let PIN = localStorage.getItem('vanameku_pin') || "1234";
+let defaultKolam=[{nama:"KOLAM 1",tgl:"2026-11-01",doc:46,tebar:100000,sr:85,abw:12.5,pakan:25,hargaPakan:18000,hargaJual:55000,status:"sehat",feeder:"Budi",petugasSampling:"Andi",pencatat:"Rudi",siklus:1,riwayatSiklus:[],sampling:[{doc:30,abw:6,tgl:"2026-12-01",petugas:"Andi",pencatat:"Rudi"}],air:[],mati:[],tugas:[{teks:"Pakan jam 07:00",done:false,oleh:"Budi"},{teks:"Cek anco jam 09:00",done:false,oleh:"Budi"},{teks:"Sipon sore",done:false,oleh:"Andi"}]}];
+let kolams=JSON.parse(localStorage.getItem('vanameku_pro_max')||JSON.stringify(defaultKolam));
+let stoks=JSON.parse(localStorage.getItem('vanameku_stok')||JSON.stringify([{nama:"Pakan",jumlah:250,satuan:"kg"},{nama:"Probiotik",jumlah:5,satuan:"botol"},{nama:"Kapur Dolomit",jumlah:10,satuan:"sak"}]));
+let terpilih=0, fotoTemp="";
+function save(){ localStorage.setItem('vanameku_pro_max',JSON.stringify(kolams)); localStorage.setItem('vanameku_stok',JSON.stringify(stoks)); }
+function formatRp(n){ return "Rp "+Math.round(n).toLocaleString('id-ID'); }
+function cekPin(){ if(document.getElementById('inputPin').value===PIN){ document.getElementById('loginScreen').style.display='none'; } else alert("PIN salah! PIN awal 1234"); }
+function lupaPin(){ if(confirm("Reset PIN jadi 1234?")){ PIN="1234"; localStorage.setItem('vanameku_pin',"1234"); alert("PIN direset jadi 1234"); } }
+function gantiPin(){ let p=prompt("PIN baru (4-6 angka):"); if(p){ PIN=p; localStorage.setItem('vanameku_pin',p); alert("PIN diganti!"); } }
+function kunciApp(){ document.getElementById('loginScreen').style.display='flex'; document.getElementById('inputPin').value=""; }
 
 function renderKolam(){
-  let html="";
-  kolams.forEach((k,i)=>{
-    let size = k.abw>0 ? Math.round(1000/k.abw) : 0;
-    let bio = Math.round(k.tebar * (k.sr/100) * k.abw / 1000);
-    let label = k.status=="sehat"?"Sehat":k.status=="persiapan"?"Persiapan":k.status=="sakit"?"Sakit":k.status=="panen"?"Siap Panen":"Kosong";
-    html+=`<div class="label-kolam status-${k.status} ${i==terpilih?'aktif':''}" onclick="pilihKolam(${i})"><span class="hapus-kolam" onclick="event.stopPropagation();hapusKe(${i})">×</span>${k.nama}<small>DOC ${k.doc} | Size ${size}</small><small>${label} | ${bio} kg</small></div>`;
-  });
-  document.getElementById('daftarKolam').innerHTML=html; isiForm();
+  let html=""; kolams.forEach((k,i)=>{ let size=k.abw>0?Math.round(1000/k.abw):0; let bio=Math.round(k.tebar*(k.sr/100)*k.abw/1000); let label=k.status=="sehat"?"Sehat":k.status=="persiapan"?"Persiapan":k.status=="sakit"?"Sakit":k.status=="panen"?"Siap Panen":"Kosong";
+  html+=`<div class="label-kolam status-${k.status} ${i==terpilih?'aktif':''}" onclick="pilihKolam(${i})"><span class="hapus-kolam" onclick="event.stopPropagation();hapusKe(${i})">×</span>${k.nama}<small>Siklus ${k.siklus||1} | DOC ${k.doc} | Size ${size}</small><small>${label} | ${bio} kg</small><small>👤 ${k.feeder||"-"}</small></div>`; });
+  document.getElementById('daftarKolam').innerHTML=html; isiForm(); renderPengingat(); renderStok();
 }
 function pilihKolam(i){ terpilih=i; renderKolam(); }
 function isiForm(){
   let k=kolams[terpilih]; if(!k) return;
-  document.getElementById('namaJudul').innerText=k.nama;
-  document.getElementById('inNama').value=k.nama; document.getElementById('inTgl').value=k.tgl||"";
-  document.getElementById('inStatus').value=k.status; document.getElementById('inDoc').value=k.doc;
-  document.getElementById('inTebar').value=k.tebar; document.getElementById('inSR').value=k.sr;
-  document.getElementById('inABW').value=k.abw; document.getElementById('inPakan').value=k.pakan;
-  document.getElementById('inHargaPakan').value=k.hargaPakan; document.getElementById('inHargaJual').value=k.hargaJual;
-  hitungSemua(); gambarGrafik(); renderAir();
+  k.sampling=k.sampling||[]; k.air=k.air||[]; k.mati=k.mati||[]; k.tugas=k.tugas||[]; k.riwayatSiklus=k.riwayatSiklus||[];
+  document.getElementById('namaJudul').innerText=k.nama; document.getElementById('siklusJudul').innerText="Siklus "+(k.siklus||1);
+  document.getElementById('judulTugas').innerText=k.nama;
+  document.getElementById('inNama').value=k.nama; document.getElementById('inTgl').value=k.tgl||""; document.getElementById('inStatus').value=k.status;
+  document.getElementById('inDoc').value=k.doc; document.getElementById('inTebar').value=k.tebar; document.getElementById('inSR').value=k.sr;
+  document.getElementById('inABW').value=k.abw; document.getElementById('inPakan').value=k.pakan; document.getElementById('inHargaPakan').value=k.hargaPakan; document.getElementById('inHargaJual').value=k.hargaJual;
+  document.getElementById('inFeeder').value=k.feeder||""; document.getElementById('inPetugasSampling').value=k.petugasSampling||""; document.getElementById('inPencatat').value=k.pencatat||"";
+  document.getElementById('riwayatSiklus').innerText = k.riwayatSiklus.length ? k.riwayatSiklus.map(s=>`Siklus ${s.siklus}: Panen ${s.panenKg}kg, SR ${s.sr}%, FCR ${s.fcr}`).join(" | ") : "Belum ada siklus selesai";
+  hitungSemua(); gambarGrafik(); renderAir(); renderSampling(); renderTugas(); renderMati();
 }
 function hitungSemua(){
-  let tebar=+document.getElementById('inTebar').value||0, sr=+document.getElementById('inSR').value||0, abw=+document.getElementById('inABW').value||0;
-  let doc=+document.getElementById('inDoc').value||0, pakan=+document.getElementById('inPakan').value||0;
-  let hp=+document.getElementById('inHargaPakan').value||0, hj=+document.getElementById('inHargaJual').value||0;
-  let size = abw>0 ? Math.round(1000/abw) : 0;
-  let populasi = Math.round(tebar*sr/100);
-  let biomassa = populasi*abw/1000;
-  let totalPakan = pakan*doc;
-  let fcr = biomassa>0 ? (totalPakan/biomassa) : 0;
+  let tebar=+document.getElementById('inTebar').value||0, sr=+document.getElementById('inSR').value||0, abw=+document.getElementById('inABW').value||0, doc=+document.getElementById('inDoc').value||0, pakan=+document.getElementById('inPakan').value||0, hp=+document.getElementById('inHargaPakan').value||0, hj=+document.getElementById('inHargaJual').value||0;
+  let size=abw>0?Math.round(1000/abw):0, populasi=Math.round(tebar*sr/100), biomassa=populasi*abw/1000, totalPakan=pakan*doc, fcr=biomassa>0?(totalPakan/biomassa):0;
   document.getElementById('inSize').value=size; document.getElementById('inBiomassa').value=Math.round(biomassa);
-  let omset = biomassa*hj, biayaPakan = totalPakan*hp, untungKotor = omset-biayaPakan;
-  let notif="";
-  if(fcr>1.6) notif+=`<div class="info-box danger">⚠️ FCR ${fcr.toFixed(2)} terlalu tinggi! Cek anco, kurangi pakan, cek kualitas air.</div>`;
-  else if(fcr>0 && fcr<=1.4) notif+=`<div class="info-box ok">✅ FCR ${fcr.toFixed(2)} bagus, pertahankan!</div>`;
-  if(doc>=90 && size<=50) notif+=`<div class="info-box warn">🟣 DOC ${doc} & Size ${size} - Sudah masuk waktu panen ideal!</div>`;
-  if(sr<70 && sr>0) notif+=`<div class="info-box danger">⚠️ SR ${sr}% rendah, cek penyakit & kualitas air.</div>`;
+  let omset=biomassa*hj, biayaPakan=totalPakan*hp;
+  let notif=""; if(fcr>1.6) notif+=`<div class="info-box danger">⚠️ FCR ${fcr.toFixed(2)} terlalu tinggi!</div>`; else if(fcr>0&&fcr<=1.4) notif+=`<div class="info-box ok">✅ FCR ${fcr.toFixed(2)} bagus!</div>`;
+  if(doc>=90&&size<=50) notif+=`<div class="info-box warn">🟣 Siap panen! DOC ${doc}, Size ${size}</div>`;
+  if(sr<70&&sr>0) notif+=`<div class="info-box danger">⚠️ SR ${sr}% rendah!</div>`;
   document.getElementById('notifKolam').innerHTML=notif;
-  document.getElementById('hasilHitung').innerHTML=`<b>Populasi hidup:</b> ${populasi.toLocaleString('id-ID')} ekor | <b>Biomassa:</b> ${Math.round(biomassa)} kg | <b>Size:</b> ${size}<br><b>Total Pakan:</b> ${totalPakan.toLocaleString('id-ID')} kg | <b>FCR:</b> ${fcr.toFixed(2)} | <b>Biaya Pakan:</b> ${formatRp(biayaPakan)}<br><b>Omset jika panen sekarang:</b> ${formatRp(omset)} | <b>Untung Kotor (Omset - Pakan):</b> ${formatRp(untungKotor)}`;
-  // Jadwal pakan
-  let j1=(pakan*0.25).toFixed(1), j2=(pakan*0.25).toFixed(1), j3=(pakan*0.25).toFixed(1), j4=(pakan*0.25).toFixed(1);
-  document.getElementById('jadwalPakan').innerHTML=`<b>🕐 Jadwal Pakan Hari Ini (Total ${pakan} kg):</b><br>07:00 = ${j1} kg (25%) | 11:00 = ${j2} kg (25%) | 15:00 = ${j3} kg (25%) | 19:00 = ${j4} kg (25%)<br>✅ Cek anco 1-2 jam setelah pakan. Sisa pakan di anco > 10% = kurangi pakan besok 10%.`;
+  document.getElementById('hasilHitung').innerHTML=`<b>Populasi:</b> ${populasi.toLocaleString('id-ID')} ekor | <b>Biomassa:</b> ${Math.round(biomassa)} kg | <b>Size:</b> ${size}<br><b>Total Pakan:</b> ${totalPakan} kg | <b>FCR:</b> ${fcr.toFixed(2)} | <b>Biaya Pakan:</b> ${formatRp(biayaPakan)}<br><b>Omset Panen Sekarang:</b> ${formatRp(omset)} | <b>Feeder:</b> ${document.getElementById('inFeeder').value||"-"} | <b>Sampling:</b> ${document.getElementById('inPetugasSampling').value||"-"} | <b>Pencatat:</b> ${document.getElementById('inPencatat').value||"-"}`;
+  let j=(pakan*0.25).toFixed(1);
+  document.getElementById('jadwalPakan').innerHTML=`<b>🕐 Jadwal Pakan (Total ${pakan} kg) - Feeder: ${document.getElementById('inFeeder').value||"-"}</b><br>07:00 = ${j} kg | 11:00 = ${j} kg | 15:00 = ${j} kg | 19:00 = ${j} kg | Cek anco 1-2 jam setelah pakan.`;
 }
 function simpanKolam(){
-  kolams[terpilih]={nama:document.getElementById('inNama').value||"KOLAM", tgl:document.getElementById('inTgl').value, doc:+document.getElementById('inDoc').value||0, tebar:+document.getElementById('inTebar').value||0, sr:+document.getElementById('inSR').value||0, abw:+document.getElementById('inABW').value||0, pakan:+document.getElementById('inPakan').value||0, hargaPakan:+document.getElementById('inHargaPakan').value||0, hargaJual:+document.getElementById('inHargaJual').value||0, status:document.getElementById('inStatus').value, sampling:kolams[terpilih].sampling||[], air:kolams[terpilih].air||[]};
-  simpanKeStorage(); renderKolam(); alert("✅ Tersimpan & sudah tersimpan permanen!");
+  let k=kolams[terpilih];
+  kolams[terpilih]={...k, nama:document.getElementById('inNama').value||"KOLAM", tgl:document.getElementById('inTgl').value, doc:+document.getElementById('inDoc').value||0, tebar:+document.getElementById('inTebar').value||0, sr:+document.getElementById('inSR').value||0, abw:+document.getElementById('inABW').value||0, pakan:+document.getElementById('inPakan').value||0, hargaPakan:+document.getElementById('inHargaPakan').value||0, hargaJual:+document.getElementById('inHargaJual').value||0, status:document.getElementById('inStatus').value, feeder:document.getElementById('inFeeder').value, petugasSampling:document.getElementById('inPetugasSampling').value, pencatat:document.getElementById('inPencatat').value};
+  save(); renderKolam(); alert("✅ Tersimpan!");
 }
-function tambahKolam(){ kolams.push({nama:"KOLAM "+(kolams.length+1), tgl:"", doc:0, tebar:0, sr:0, abw:0, pakan:0, hargaPakan:18000, hargaJual:55000, status:"persiapan", sampling:[], air:[]}); terpilih=kolams.length-1; simpanKeStorage(); renderKolam(); }
-function hapusKolam(){ if(confirm("Hapus "+kolams[terpilih].nama+"?")){ kolams.splice(terpilih,1); terpilih=0; simpanKeStorage(); renderKolam(); } }
-function hapusKe(i){ if(confirm("Hapus "+kolams[i].nama+"?")){ kolams.splice(i,1); terpilih=0; simpanKeStorage(); renderKolam(); } }
-function tambahSampling(){ let k=kolams[terpilih]; k.sampling.push({doc:k.doc, abw:k.abw}); simpanKeStorage(); gambarGrafik(); alert("Sampling DOC "+k.doc+" ABW "+k.abw+"g ditambahkan ke grafik"); }
-function gambarGrafik(){
-  let c=document.getElementById('grafik'), ctx=c.getContext('2d'); ctx.clearRect(0,0,c.width,c.height);
-  let data=kolams[terpilih].sampling||[]; if(data.length==0){ ctx.font="16px Arial"; ctx.fillText("Belum ada sampling. Isi ABW lalu klik + Tambah Sampling",20,120); return; }
-  let maxDoc=Math.max(...data.map(d=>d.doc),10), maxAbw=Math.max(...data.map(d=>d.abw),5);
-  ctx.strokeStyle="#94a3b8"; ctx.beginPath(); ctx.moveTo(40,20); ctx.lineTo(40,200); ctx.lineTo(780,200); ctx.stroke();
-  ctx.fillStyle="#0284c7"; ctx.beginPath();
-  data.forEach((d,i)=>{ let x=40+(d.doc/maxDoc)*700, y=200-(d.abw/maxAbw)*170; if(i==0) ctx.moveTo(x,y); else ctx.lineTo(x,y); ctx.fillRect(x-4,y-4,8,8); ctx.fillText("DOC "+d.doc+" : "+d.abw+"g", x-20, y-10); });
-  ctx.stroke(); ctx.fillStyle="#64748b"; ctx.fillText("DOC →",380,230); ctx.fillText("ABW (gram)",5,15);
+function tambahKolam(){ kolams.push({nama:"KOLAM "+(kolams.length+1),tgl:"",doc:0,tebar:0,sr:0,abw:0,pakan:0,hargaPakan:18000,hargaJual:55000,status:"persiapan",feeder:"",petugasSampling:"",pencatat:"",siklus:1,riwayatSiklus:[],sampling:[],air:[],mati:[],tugas:[]}); terpilih=kolams.length-1; save(); renderKolam(); }
+function hapusKolam(){ if(document.getElementById('inputPin') && confirm("Hapus butuh PIN? Klik OK lalu masukkan PIN di layar kunci jika diminta.")){ kolams.splice(terpilih,1); terpilih=0; save(); renderKolam(); } }
+function hapusKe(i){ if(confirm("Hapus "+kolams[i].nama+"?")){ kolams.splice(i,1); terpilih=0; save(); renderKolam(); } }
+function tutupSiklus(){ let k=kolams[terpilih]; let bio=Math.round(k.tebar*(k.sr/100)*k.abw/1000); let fcr=bio>0?((k.pakan*k.doc)/bio).toFixed(2):"-"; k.riwayatSiklus.push({siklus:k.siklus||1,panenKg:bio,sr:k.sr,fcr:fcr,tgl:new Date().toLocaleDateString('id-ID')}); save(); alert(`Siklus ${k.siklus} ditutup! Panen ${bio} kg, FCR ${fcr}. Sekarang klik Mulai Siklus Baru.`); renderKolam(); }
+function mulaiSiklusBaru(){ let k=kolams[terpilih]; k.siklus=(k.siklus||1)+1; k.doc=0; k.tebar=0; k.sr=0; k.abw=0; k.pakan=0; k.status="persiapan"; k.sampling=[]; k.air=[]; k.mati=[]; save(); renderKolam(); alert("Siklus baru dimulai: Siklus "+k.siklus); }
+function tambahSampling(){ let k=kolams[terpilih]; k.sampling.push({doc:+document.getElementById('inDoc').value||0,abw:+document.getElementById('inABW').value||0,tgl:new Date().toLocaleDateString('id-ID'),petugas:k.petugasSampling||"-",pencatat:k.pencatat||"-"}); save(); gambarGrafik(); renderSampling(); alert("Sampling tersimpan"); }
+function renderSampling(){ let k=kolams[terpilih]; let h=""; (k.sampling||[]).slice().reverse().forEach((s,i)=>{ let idx=k.sampling.length-1-i; h+=`<tr><td>${s.tgl}</td><td>${s.doc}</td><td>${s.abw}g</td><td>${Math.round(1000/s.abw)}</td><td>${s.petugas}</td><td>${s.pencatat}</td><td><button onclick="hapusSampling(${idx})">×</button></td></tr>`; }); document.getElementById('tabelSampling').innerHTML=h||"<tr><td colspan='7'>Belum ada sampling</td></tr>"; }
+function hapusSampling(i){ kolams[terpilih].sampling.splice(i,1); save(); gambarGrafik(); renderSampling(); }
+function gambarGrafik(){ let c=document.getElementById('grafik'),ctx=c.getContext('2d'); ctx.clearRect(0,0,c.width,c.height); let data=kolams[terpilih].sampling||[]; if(!data.length){ ctx.font="16px Arial"; ctx.fillText("Belum ada sampling",20,100); return; } let maxDoc=Math.max(...data.map(d=>d.doc),10),maxAbw=Math.max(...data.map(d=>d.abw),5); ctx.strokeStyle="#94a3b8"; ctx.beginPath(); ctx.moveTo(40,20); ctx.lineTo(40,200); ctx.lineTo(780,200); ctx.stroke(); ctx.fillStyle="#0284c7"; ctx.beginPath(); data.forEach((d,i)=>{ let x=40+(d.doc/maxDoc)*700,y=200-(d.abw/maxAbw)*170; if(i==0)ctx.moveTo(x,y); else ctx.lineTo(x,y); ctx.fillRect(x-4,y-4,8,8); ctx.fillText("DOC "+d.doc+":"+d.abw+"g",x-20,y-10); }); ctx.stroke(); }
+function tambahTugas(){ let t=document.getElementById('tugasBaru').value; if(!t) return; kolams[terpilih].tugas.push({teks:t,done:false,oleh:kolams[terpilih].feeder||kolams[terpilih].pencatat||"-"}); document.getElementById('tugasBaru').value=""; save(); renderTugas(); }
+function renderTugas(){ let k=kolams[terpilih]; document.getElementById('listTugas').innerHTML=(k.tugas||[]).map((t,i)=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTugas(${i})"><span style="flex:1">${t.teks} <small>- ${t.oleh}</small></span><button onclick="hapusTugas(${i})">×</button></div>`).join("")||"Belum ada tugas"; }
+function toggleTugas(i){ kolams[terpilih].tugas[i].done=!kolams[terpilih].tugas[i].done; save(); renderTugas(); renderPengingat(); }
+function hapusTugas(i){ kolams[terpilih].tugas.splice(i,1); save(); renderTugas(); }
+function tambahStok(){ let n=document.getElementById('stokNama').value, j=+document.getElementById('stokJumlah').value||0, s=document.getElementById('stokSatuan').value; if(!n) return; let ada=stoks.find(x=>x.nama.toLowerCase()==n.toLowerCase()); if(ada){ ada.jumlah+=j; ada.satuan=s; } else stoks.push({nama:n,jumlah:j,satuan:s}); document.getElementById('stokNama').value=""; document.getElementById('stokJumlah').value=""; save(); renderStok(); renderPengingat(); }
+function renderStok(){ document.getElementById('tabelStok').innerHTML=stoks.map((x,i)=>{ let st=x.jumlah<=5?"🔴 Hampir Habis":x.jumlah<=50?"🟡 Menipis":"🟢 Aman"; return `<tr><td>${x.nama}</td><td>${x.jumlah} ${x.satuan}</td><td>${st}</td><td><button onclick="kurangiStok(${i})">- Pakai</button> <button onclick="hapusStok(${i})">×</button></td></tr>`; }).join(""); }
+function kurangiStok(i){ let j=prompt("Pakai berapa?", "1"); if(j){ stoks[i].jumlah=Math.max(0,stoks[i].jumlah-parseFloat(j)); save(); renderStok(); renderPengingat(); } }
+function hapusStok(i){ stoks.splice(i,1); save(); renderStok(); }
+function previewFoto(e){ let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=()=>{ fotoTemp=r.result; document.getElementById('previewFotoWrap').innerHTML=`<img class="bukti" src="${fotoTemp}"> <small>Foto siap disimpan</small>`; }; r.readAsDataURL(f); }
+function simpanKematian(){ let k=kolams[terpilih]; k.mati=k.mati||[]; k.mati.unshift({tgl:new Date().toLocaleDateString('id-ID')+" "+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}), jumlah:document.getElementById('matiJumlah').value||0, gejala:document.getElementById('matiGejala').value, tindakan:document.getElementById('matiTindakan').value, foto:fotoTemp, petugas:k.pencatat||"-"}); fotoTemp=""; document.getElementById('previewFotoWrap').innerHTML=""; save(); renderMati(); alert("Catatan kematian tersimpan"); }
+function renderMati(){ let k=kolams[terpilih]; document.getElementById('tabelMati').innerHTML=(k.mati||[]).map((m,i)=>`<tr><td>${m.tgl}</td><td>${m.jumlah}</td><td>${m.gejala}</td><td>${m.tindakan}</td><td>${m.foto?`<a href="${m.foto}" target="_blank"><img class="bukti" src="${m.foto}"></a>`:"-"}</td><td>${m.petugas}</td><td><button onclick="hapusMati(${i})">×</button></td></tr>`).join("")||"<tr><td colspan='7'>Belum ada catatan kematian - bagus!</td></tr>"; }
+function hapusMati(i){ kolams[terpilih].mati.splice(i,1); save(); renderMati(); }
+function simpanAir(){ let k=kolams[terpilih]; k.air.unshift({tgl:new Date().toLocaleDateString('id-ID'),ph:document.getElementById('airPh').value,do:document.getElementById('airDo').value,suhu:document.getElementById('airSuhu').value,alk:document.getElementById('airAlk').value,cat:document.getElementById('airCatatan').value,pencatat:k.pencatat||"-"}); save(); renderAir(); }
+function renderAir(){ let k=kolams[terpilih]; document.getElementById('tabelAir').innerHTML=(k.air||[]).map((a,i)=>`<tr><td>${a.tgl}</td><td>${a.ph}</td><td>${a.do}</td><td>${a.suhu}</td><td>${a.cat}</td><td>${a.pencatat}</td><td><button onclick="hapusAir(${i})">×</button></td></tr>`).join("")||"<tr><td colspan='7'>Belum ada catatan air</td></tr>"; }
+function hapusAir(i){ kolams[terpilih].air.splice(i,1); save(); renderAir(); }
+function renderPengingat(){
+  let out=[];
+  kolams.forEach(k=>{ if(k.doc>=90) out.push(`🟣 ${k.nama} DOC ${k.doc} sudah siap panen!`); if(k.status=="sakit") out.push(`🔴 ${k.nama} status SAKIT - cek segera!`); if(k.sr>0&&k.sr<70) out.push(`⚠️ ${k.nama} SR ${k.sr}% rendah!`); let belum=(k.tugas||[]).filter(t=>!t.done).length; if(belum>0) out.push(`✅ ${k.nama}: ${belum} tugas belum selesai (${(k.tugas||[]).filter(t=>!t.done).map(t=>t.teks).join(", ")})`); });
+  stoks.forEach(s=>{ if(s.jumlah<=5) out.push(`📦 Stok ${s.nama} hampir habis! Sisa ${s.jumlah} ${s.satuan}`); });
+  document.getElementById('pengingat').innerHTML=out.length?out.map(o=>`<div class="info-box warn">${o}</div>`).join(""):`<div class="info-box ok">✅ Semua aman hari ini. Tidak ada pengingat mendesak.</div>`;
 }
-function simpanAir(){
-  let k=kolams[terpilih]; k.air = k.air||[];
-  k.air.unshift({tgl:new Date().toLocaleDateString('id-ID'), ph:document.getElementById('airPh').value, do:document.getElementById('airDo').value, suhu:document.getElementById('airSuhu').value, alk:document.getElementById('airAlk').value, cat:document.getElementById('airCatatan').value});
-  simpanKeStorage(); renderAir(); alert("Cek air tersimpan");
+function cetakLaporan(){
+  let k=kolams[terpilih]; let tgl=new Date().toLocaleDateString('id-ID');
+  let tugas=(k.tugas||[]).map(t=>`${t.done?"✅":"⬜"} ${t.teks} - ${t.oleh}`).join("<br>");
+  let mati=(k.mati||[]).slice(0,5).map(m=>`${m.tgl}: ${m.jumlah} ekor mati - ${m.gejala} - ${m.tindakan}`).join("<br>")||"Tidak ada kematian";
+  let air=(k.air||[]).slice(0,3).map(a=>`${a.tgl}: pH ${a.ph}, DO ${a.do}, Suhu ${a.suhu}`).join("<br>")||"Belum cek air";
+  document.getElementById('laporanPrint').innerHTML=`<h1>🦐 LAPORAN HARIAN VANAMEKU</h1><p>Tanggal: ${tgl} | Kolam: ${k.nama} | Siklus: ${k.siklus||1}</p><hr><p><b>DOC:</b> ${k.doc} | <b>ABW:</b> ${k.abw}g | <b>Size:</b> ${Math.round(1000/(k.abw||1))} | <b>SR:</b> ${k.sr}% | <b>Pakan/hari:</b> ${k.pakan}kg</p><p><b>Petugas:</b> Feeder ${k.feeder||"-"} | Sampling ${k.petugasSampling||"-"} | Pencatat ${k.pencatat||"-"}</p><h3>✅ Tugas Hari Ini</h3><p>${tugas||"-"}</p><h3>💀 Kematian</h3><p>${mati}</p><h3>💧 Kualitas Air</h3><p>${air}</p><hr><p>Tanda tangan Pencatat: ___________ &nbsp;&nbsp; Tanda tangan Feeder: ___________</p>`;
+  document.getElementById('laporanPrint').style.display='block'; window.print(); setTimeout(()=>document.getElementById('laporanPrint').style.display='none',500);
 }
-function renderAir(){
-  let k=kolams[terpilih]; let html="";
-  (k.air||[]).forEach((a,i)=>{ html+=`<tr><td>${a.tgl}</td><td>${a.ph}</td><td>${a.do}</td><td>${a.suhu}</td><td>${a.alk}</td><td>${a.cat}</td><td><button onclick="hapusAir(${i})">×</button></td></tr>`; });
-  document.getElementById('tabelAir').innerHTML=html||"<tr><td colspan='7'>Belum ada catatan air</td></tr>";
-}
-function hapusAir(i){ kolams[terpilih].air.splice(i,1); simpanKeStorage(); renderAir(); }
-function exportData(){ let blob=new Blob([JSON.stringify(kolams,null,2)],{type:"application/json"}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download="backup-vanameku-"+new Date().toISOString().slice(0,10)+".json"; a.click(); }
-function importData(e){ let r=new FileReader(); r.onload=function(){ try{ kolams=JSON.parse(r.result); simpanKeStorage(); renderKolam(); alert("Import berhasil!"); }catch{ alert("File tidak valid"); } }; r.readAsText(e.target.files[0]); }
-function resetSemua(){ if(confirm("Hapus SEMUA data? Backup dulu dengan Export!")){ localStorage.removeItem('vanameku_pro'); kolams=JSON.parse(JSON.stringify(defaultKolam)); renderKolam(); } }
+function exportData(){ let blob=new Blob([JSON.stringify({kolams,stoks},null,2)],{type:"application/json"}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download="backup-vanameku-max-"+new Date().toISOString().slice(0,10)+".json"; a.click(); }
+function importData(e){ let r=new FileReader(); r.onload=function(){ try{ let d=JSON.parse(r.result); kolams=d.kolams||d; stoks=d.stoks||stoks; save(); renderKolam(); alert("Import berhasil!"); }catch{ alert("File tidak valid"); } }; r.readAsText(e.target.files[0]); }
+function resetSemua(){ if(confirm("Hapus SEMUA data? Backup dulu!")){ localStorage.removeItem('vanameku_pro_max'); localStorage.removeItem('vanameku_stok'); kolams=JSON.parse(JSON.stringify(defaultKolam)); save(); renderKolam(); } }
+document.getElementById('inputPin').addEventListener('keypress',e=>{ if(e.key==='Enter') cekPin(); });
 renderKolam();
 </script>
 </body>
