@@ -60,6 +60,53 @@
   @media print{ body *{visibility:hidden} #laporanPrint, #laporanPrint *{visibility:visible} #laporanPrint{position:absolute;top:0;left:0;width:100%;padding:20px;background:#fff} }
 </style>
 </head>
+ <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBCYtRc7acl4tvktHYFK7E5eZkzn-wCsNw",
+  authDomain: "vanameku-pro.firebaseapp.com",
+  projectId: "vanameku-pro",
+  storageBucket: "vanameku-pro.firebasestorage.app",
+  messagingSenderId: "11670760163",
+  appId: "1:11670760163:web:20896e196aca1ae33e73d6"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const ref = doc(db, "tambak", "utama");
+
+let timer;
+async function uploadKeOnline() {
+  const semuaData = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    semuaData[k] = localStorage.getItem(k);
+  }
+  await setDoc(ref, {
+    data: JSON.stringify(semuaData),
+    updatedAt: serverTimestamp()
+  });
+  console.log("VANAMEKU: data tersimpan online");
+}
+
+const setItemAsli = localStorage.setItem.bind(localStorage);
+localStorage.setItem = function(k, v) {
+  setItemAsli(k, v);
+  clearTimeout(timer);
+  timer = setTimeout(uploadKeOnline, 1500);
+};
+
+const snap = await getDoc(ref);
+if (snap.exists() && localStorage.length === 0) {
+  const dataOnline = JSON.parse(snap.data().data || "{}");
+  Object.keys(dataOnline).forEach(k => setItemAsli(k, dataOnline[k]));
+  location.reload();
+} else if (localStorage.length > 0) {
+  uploadKeOnline();
+}
+</script>
 <body>
 
 <div id="loginScreen"><div id="loginBox">
