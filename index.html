@@ -23,11 +23,17 @@ label{font-size:12px;font-weight:bold;color:#0369a1}h2,h3{color:#0369a1}
 #loginPage{position:fixed;inset:0;background:#0369a1;display:flex;align-items:center;justify-content:center;z-index:99;padding:16px}
 .login-box{background:#fff;max-width:360px;width:100%;border-radius:20px;padding:28px;text-align:center}.login-box h1{color:#0369a1;font-size:36px;margin:0}
 .user-banner{background:#fef3c7;border:2px solid #f59e0b;border-radius:12px;padding:10px;margin:12px;text-align:center}
-.info{border-left:5px solid #dc2626;background:#fef2f2;padding:12px;border-radius:10px;margin:10px 0}
+.info{border-left:5px solid #dc2626;background:#fef2f2;padding:12px;border-radius:10px;margin:10px 0;line-height:1.5;font-size:14px}
+.sukses{border-left:5px solid #16a34a;background:#f0fdf4;padding:12px;border-radius:10px;margin:10px 0;line-height:1.5;font-size:14px}
 .pilihan{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:6px 0}
 .pilihan button{padding:12px 4px;border:2px solid #bae6fd;border-radius:12px;background:#fff;font-weight:bold}
 .pilihan button.pilih-habis{background:#16a34a;color:#fff}.pilihan button.pilih-sisa{background:#f59e0b;color:#fff}.pilihan button.pilih-tidak{background:#dc2626;color:#fff}
 .bahaya{border:2px solid #fecaca;background:#fef2f2}
+.bar-row{display:flex;align-items:center;gap:8px;margin:10px 0;font-size:13px}
+.bar-label{width:58px;font-weight:bold;color:#0369a1}
+.bar-bg{flex:1;background:#e0f2fe;border-radius:10px;height:26px;overflow:hidden}
+.bar-isi{height:100%;background:linear-gradient(90deg,#0284c7,#16a34a)}
+.bar-harga{width:92px;text-align:right;font-weight:bold}
 </style></head><body>
 
 <div id="loginPage"><div class="login-box"><h1 class="logo">VANAMEQU</h1><p>Aplikasi Tambak Udang Vaname</p>
@@ -75,22 +81,46 @@ label{font-size:12px;font-weight:bold;color:#0369a1}h2,h3{color:#0369a1}
 <div class="card"><h3>Cek Anco</h3><div id="rekapAnco"></div></div>
 <div class="card"><h3>Petugas Kolam</h3><div id="rekapPetugas"></div></div></div>
 
-<div id="tab-info" class="hidden"><div class="card"><h3>Penyakit & Cara Sukses</h3>
-<div class="info">WSSV, AHPND, EHP, berak putih.</div>
-<div class="info" style="border-color:#16a34a;background:#f0fdf4">Kolam kering 7-14 hari, benur SPF, pH 7.5-8.5, DO di atas 4.</div></div></div>
+<div id="tab-info" class="hidden">
+<div class="card"><h3>Grafik Harga Jual Udang Skala Nasional</h3>
+<p style="font-size:13px;line-height:1.5">Harga per kg tingkat petambak/pengepul Indonesia. Makin kecil size, udang makin besar, harga makin mahal. Ubah harga di <b>LAPORAN</b>, grafik otomatis berubah.</p>
+<div id="grafikHarga"></div>
+<p style="font-size:12px;color:#64748b">Patokan umum: Size 30 Rp90.000-110.000, 40 Rp80.000-95.000, 50 Rp70.000-85.000, 60 Rp65.000-80.000, 80 Rp55.000-70.000, 100 Rp45.000-60.000/kg.</p></div>
+
+<div class="card"><h3>Penyakit Udang Vaname</h3>
+<div class="info"><b>1. WSSV (Bintik Putih)</b><br><b>Gejala:</b> Bintik putih di cangkang, lemas, ke pinggir, mati massal 3-7 hari.<br><b>Penyebab:</b> Virus dari air, benur, kepiting, burung, alat kolam lain.<br><b>Penanganan:</b> Tidak ada obat. Kurangi pakan, tambah kincir, panen darurat kalau DOC besar, keringkan kolam siklus berikutnya.</div>
+<div class="info"><b>2. AHPND / EMS (Mati Dini)</b><br><b>Gejala:</b> DOC 10-35 mati banyak, hepatopankreas pucat, usus kosong, cangkang lembek.<br><b>Penyebab:</b> Bakteri Vibrio, air kotor, pakan berlebih.<br><b>Penanganan:</b> Kurangi pakan 30-50%, sipon, probiotik, DO di atas 4.</div>
+<div class="info"><b>3. EHP (Kerdil)</b><br><b>Gejala:</b> Tumbuh lambat, ukuran tidak rata, banyak kerdil.<br><b>Penyebab:</b> Parasit dari benur / sisa siklus lalu.<br><b>Penanganan:</b> Benur bebas EHP, keringkan & kapur kolam, bersihkan lumpur.</div>
+<div class="info"><b>4. Berak Putih</b><br><b>Gejala:</b> Kotoran putih mengapung, usus putih, makan turun.<br><b>Penyebab:</b> Vibrio, pakan berlebih, dasar kotor.<br><b>Penanganan:</b> Kurangi pakan, sipon, probiotik, vitamin C, cek anco tiap hari.</div>
+<div class="info"><b>5. Myo / IMNV</b><br><b>Gejala:</b> Daging ekor putih seperti kapas, kaku, mati pelan.<br><b>Penyebab:</b> Virus & stres air berubah drastis.<br><b>Penanganan:</b> Air stabil, mineral, vitamin, kurangi stres.</div>
+<div class="info"><b>6. Vibriosis</b><br><b>Gejala:</b> Badan merah, ekor geripis, insang coklat/hitam.<br><b>Penyebab:</b> Bakteri, amonia tinggi, DO rendah.<br><b>Penanganan:</b> Sipon, probiotik, dolomit, kincir malam, kurangi pakan kalau anco tidak habis.</div>
+<div class="info"><b>Tanda bahaya:</b> Anco tidak habis 2x, udang naik pagi hari, air berubah mendadak, bau busuk.</div></div>
+
+<div class="card"><h3>Cara Sukses Panen</h3>
+<div class="sukses"><b>1. Persiapan:</b> Keringkan 7-14 hari, buang lumpur hitam, kapur, perbaiki kincir.</div>
+<div class="sukses"><b>2. Air Awal:</b> Saring air, tumbuhkan plankton hijau/coklat muda, pH 7,5-8,5, alkalinitas di atas 100.</div>
+<div class="sukses"><b>3. Benur:</b> SPF, aktif, rata, bebas WSSV/EHP/AHPND. Aklimatisasi sebelum tebar.</div>
+<div class="sukses"><b>4. Pakan & Anco:</b> Habis 1-1,5 jam pakan naik sedikit, Sisa Sedikit tetap, Tidak Habis kurangi. Target FCR 1,2-1,4.</div>
+<div class="sukses"><b>5. Air Harian:</b> DO di atas 4 jam 3-5 pagi, pH beda pagi-sore maksimal 0,5, suhu 28-32°C.</div>
+<div class="sukses"><b>6. Perawatan:</b> Probiotik, mineral, vitamin C, sipon setelah DOC 40.</div>
+<div class="sukses"><b>7. Sampling:</b> Tiap 7 hari cek ABW, size, biomassa, SR.</div>
+<div class="sukses"><b>8. Panen:</b> Parsial size 60-50, total size 40-30. Panen malam/pagi langsung es.</div>
+<div class="sukses"><b>Kunci:</b> Benur bagus + air stabil + pakan tidak berlebih + anco dicek tiap hari = SR di atas 80%.</div></div>
+</div>
 
 <div id="tab-laporan" class="hidden">
 <div class="card"><h3>Laporan</h3><div id="laporan"></div>
 <button class="btn btn-excel" onclick="downloadExcelSemua()">EXCEL SEMUA</button>
 <button class="btn btn-excel" onclick="downloadExcelDetail()">EXCEL DETAIL ANCO</button></div>
-<div class="card"><h3>Harga Size</h3>
-<div class="row"><input id="harga30" type="number"><input id="harga40" type="number"><input id="harga50" type="number"></div>
-<div class="row"><input id="harga60" type="number"><input id="harga80" type="number"><input id="harga100" type="number"></div>
-<button class="btn btn-biru" onclick="saveHarga()">SIMPAN HARGA</button></div></div>
+<div class="card"><h3>Harga Size Nasional (Rp/kg)</h3>
+<label>Size 30 / 40 / 50</label><div class="row"><input id="harga30" type="number"><input id="harga40" type="number"><input id="harga50" type="number"></div>
+<label>Size 60 / 80 / 100</label><div class="row"><input id="harga60" type="number"><input id="harga80" type="number"><input id="harga100" type="number"></div>
+<button class="btn btn-biru" onclick="saveHarga()">SIMPAN HARGA & UPDATE GRAFIK</button></div></div>
 
 <div id="tab-setting" class="hidden">
-<div class="card"><h3>Data Tambak</h3><label>Nama Tambak</label><input id="namaTambakInput">
-<label>Alamat</label><textarea id="alamatTambakInput"></textarea><label>No HP</label><input id="hpTambakInput">
+<div class="card"><h3>Data Tambak</h3><label>Nama Tambak</label><input id="namaTambakInput" placeholder="Isi nama tambak">
+<label>Alamat</label><textarea id="alamatTambakInput" placeholder="Isi alamat tambak"></textarea>
+<label>No HP</label><input id="hpTambakInput" placeholder="Isi nomor HP">
 <button class="btn btn-biru" onclick="simpanTambak()">SIMPAN</button></div>
 <div class="card"><h3>PIN & Backup</h3><input id="pinOwnerBaru" placeholder="PIN Owner"><input id="pinTeknisiBaru" placeholder="PIN Teknisi">
 <button class="btn btn-biru" onclick="gantiPin()">GANTI PIN</button>
@@ -108,18 +138,20 @@ var jamNow=function(){return new Date().toLocaleTimeString('id-ID',{hour:'2-digi
 function doc(t){return t?Math.max(0,Math.floor((new Date(todayStr())-new Date(t))/86400000)+1):0}
 function kolamBaru(id,nama){return{id:id,nama:nama,petugas:'',luas:1000,kincir:4,tglTebar:todayStr(),benur:500000,status:'Aktif',pakan:[],sampling:[],air:[],biaya:[],mati:0,anco:[],perawatan:[],panenParsial:[],kincirLog:[]}}
 function kolamDefault(){var a=[];for(var i=1;i<=15;i++)a.push(kolamBaru(i,'Kolam '+i));return a}
-function dataDefault(){return{namaTambak:'Tambak Vaname',alamatTambak:'',hpTambak:'',pinOwner:'1234',pinTeknisi:'0000',harga:{30:90000,40:80000,50:75000,60:70000,80:60000,100:50000},kolam:kolamDefault()}}
+function dataDefault(){return{namaTambak:'',alamatTambak:'',hpTambak:'',pinOwner:'1234',pinTeknisi:'0000',harga:{30:100000,40:90000,50:80000,60:73000,80:62000,100:52000},kolam:kolamDefault()}}
 function bacaData(){var m=localStorage.getItem('vanameku')||localStorage.getItem('vanamequ_backup');if(!m)return dataDefault();try{var d=JSON.parse(m);if(!d||!Array.isArray(d.kolam))return dataDefault();return d}catch(e){return dataDefault()}}
 var data=bacaData();
-data.namaTambak=data.namaTambak||'Tambak Vaname';data.alamatTambak=data.alamatTambak||'';data.hpTambak=data.hpTambak||'';
+data.namaTambak=data.namaTambak||'';
+data.alamatTambak=data.alamatTambak||'';
+data.hpTambak=data.hpTambak||'';
 data.pinOwner=data.pinOwner||'1234';data.pinTeknisi=data.pinTeknisi||'0000';
-if(!data.harga)data.harga={30:90000,40:80000,50:75000,60:70000,80:60000,100:50000};
+if(!data.harga)data.harga={30:100000,40:90000,50:80000,60:73000,80:62000,100:52000};
 if(!Array.isArray(data.kolam))data.kolam=kolamDefault();
 data.kolam.forEach(function(k){k.petugas=k.petugas||'';k.benur=Number(k.benur||500000);k.tglTebar=k.tglTebar||todayStr();['anco','perawatan','panenParsial','kincirLog','pakan','sampling','air','biaya'].forEach(function(f){if(!Array.isArray(k[f]))k[f]=[]})});
 function save(){var t=JSON.stringify(data);localStorage.setItem('vanameku',t);localStorage.setItem('vanamequ_backup',t)}
 save();
 var user=null;try{user=JSON.parse(localStorage.getItem('vaname_user')||'null')}catch(e){}
-var kolamAktif=null,ancoKet='Habis';
+var kolamAktif=null;
 function el(id){return document.getElementById(id)}
 function login(){var n=el('namaLogin').value.trim(),p=el('pinLogin').value;if(!n)return alert('Isi nama');var r=p==data.pinOwner?'Owner':p==data.pinTeknisi?'Teknisi':'';if(!r)return alert('PIN salah');user={nama:n,role:r};localStorage.setItem('vaname_user',JSON.stringify(user));masuk()}
 function masuk(){el('loginPage').style.display='none';el('userInfo').innerText=user.nama+' ('+user.role+')';el('rekapTgl').value=todayStr();renderAll()}
@@ -131,10 +163,11 @@ function lastS(k){return k.sampling[k.sampling.length-1]}
 function biomassa(k){return lastS(k)?(k.benur-(k.mati||0))*lastS(k).abw/1000:0}
 function sizeUdang(k){return lastS(k)?Math.round(1000/lastS(k).abw):'-'}
 function badgeAnco(ket){return ket=='Habis'?'<span class="badge badge-habis">Habis</span>':ket=='Sisa Sedikit'?'<span class="badge badge-sisa">Sisa Sedikit</span>':ket=='Tidak Habis'?'<span class="badge badge-tidak">Tidak Habis</span>':'<span class="badge">'+(ket||'-')+'</span>'}
-function pilihKeterangan(ket,btn){ancoKet=ket;document.querySelectorAll('.pilihan button').forEach(function(b){b.className=''});btn.className=ket=='Habis'?'pilih-habis':ket=='Sisa Sedikit'?'pilih-sisa':'pilih-tidak';el('ancoKeterangan').value=ket}
-function hapusKolam(id){var k=data.kolam.find(function(x){return x.id==id});if(!k)return;if(!confirm('HAPUS '+k.nama+'?'))return;if(!confirm('Yakin hapus '+k.nama+'?'))return;data.kolam=data.kolam.filter(function(x){return x.id!=id});save();el('detailKolam').classList.add('hidden');el('tab-kolam').classList.remove('hidden');renderAll();alert(k.nama+' dihapus')}
-function resetKolam(id){var k=data.kolam.find(function(x){return x.id==id});if(!k)return;if(!confirm('RESET '+k.nama+'? Data dikosongkan buat siklus baru.'))return;k.pakan=[];k.anco=[];k.sampling=[];k.air=[];k.biaya=[];k.perawatan=[];k.panenParsial=[];k.kincirLog=[];k.mati=0;k.tglTebar=todayStr();save();renderAll();if(kolamAktif&&kolamAktif.id==id)bukaKolam(id);alert(k.nama+' sudah direset')}
-function resetSemuaKolam(){if(!confirm('RESET SEMUA ke 15 kolam kosong?'))return;data.kolam=kolamDefault();save();renderAll();alert('Sudah direset')}
+function pilihKeterangan(ket,btn){document.querySelectorAll('.pilihan button').forEach(function(b){b.className=''});btn.className=ket=='Habis'?'pilih-habis':ket=='Sisa Sedikit'?'pilih-sisa':'pilih-tidak';el('ancoKeterangan').value=ket}
+function hapusKolam(id){var k=data.kolam.find(function(x){return x.id==id});if(!k||!confirm('HAPUS '+k.nama+'?'))return;data.kolam=data.kolam.filter(function(x){return x.id!=id});save();el('detailKolam').classList.add('hidden');el('tab-kolam').classList.remove('hidden');renderAll();alert(k.nama+' dihapus')}
+function resetKolam(id){var k=data.kolam.find(function(x){return x.id==id});if(!k||!confirm('RESET '+k.nama+'?'))return;k.pakan=[];k.anco=[];k.sampling=[];k.air=[];k.biaya=[];k.perawatan=[];k.panenParsial=[];k.kincirLog=[];k.mati=0;k.tglTebar=todayStr();save();renderAll();if(kolamAktif&&kolamAktif.id==id)bukaKolam(id);alert(k.nama+' direset')}
+function resetSemuaKolam(){if(!confirm('RESET SEMUA ke 15 kolam?'))return;data.kolam=kolamDefault();save();renderAll();alert('Sudah direset')}
+function renderGrafik(){var sizes=[30,40,50,60,80,100],max=Math.max.apply(null,sizes.map(function(s){return Number(data.harga[s]||0)}))||1;el('grafikHarga').innerHTML=sizes.map(function(s){var h=Number(data.harga[s]||0);return '<div class="bar-row"><div class="bar-label">Size '+s+'</div><div class="bar-bg"><div class="bar-isi" style="width:'+Math.round(h/max*100)+'%"></div></div><div class="bar-harga">'+rupiah(h)+'</div></div>'}).join('')}
 function renderAll(){
 el('tgl').innerText=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 el('headerTambak').innerText=data.namaTambak;
@@ -143,15 +176,16 @@ el('dashNamaTambak').innerText=data.namaTambak;
 el('statKolam').innerText=data.kolam.length;
 el('statBenur').innerText=angka(data.kolam.reduce(function(a,k){return a+Number(k.benur)},0));
 el('statPakan').innerText=angka(data.kolam.reduce(function(a,k){return a+totalPakan(k)},0))+' kg';
-el('listKolamDashboard').innerHTML=data.kolam.length?data.kolam.map(function(k){var a=k.anco[k.anco.length-1];return '<div class="kolam" onclick="bukaKolam('+k.id+')"><b>'+k.nama+'</b><br><span class="badge">DOC '+doc(k.tglTebar)+'</span> <span class="badge badge-petugas">'+(k.petugas||'Belum ada petugas')+'</span>'+(a?'<br>Anco: '+badgeAnco(a.keterangan):'')+'<br><small>Benur '+angka(k.benur)+'<br>Pakan '+angka(totalPakan(k))+' kg</small></div>'}).join(''):'<p>Belum ada kolam</p>';
+el('listKolamDashboard').innerHTML=data.kolam.map(function(k){var a=k.anco[k.anco.length-1];return '<div class="kolam" onclick="bukaKolam('+k.id+')"><b>'+k.nama+'</b><br><span class="badge">DOC '+doc(k.tglTebar)+'</span> <span class="badge badge-petugas">'+(k.petugas||'Belum ada petugas')+'</span>'+(a?'<br>Anco: '+badgeAnco(a.keterangan):'')+'<br><small>Benur '+angka(k.benur)+'<br>Pakan '+angka(totalPakan(k))+' kg</small></div>'}).join('');
 el('listKolam').innerHTML=data.kolam.map(function(k){return '<div class="item"><span><b>'+k.nama+'</b><br><small>Petugas '+(k.petugas||'-')+' DOC '+doc(k.tglTebar)+'</small></span><span style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end"><button class="btn btn-biru btn-kecil" onclick="bukaKolam('+k.id+')">BUKA</button><button class="btn btn-orange btn-kecil" onclick="resetKolam('+k.id+')">RESET</button><button class="btn btn-merah btn-kecil" onclick="hapusKolam('+k.id+')">HAPUS</button></span></div>'}).join('');
 el('laporan').innerHTML=data.kolam.map(function(k){return '<div class="item"><span><b>'+k.nama+'</b> DOC '+doc(k.tglTebar)+'<br><small>'+(k.petugas||'-')+' Biomassa '+Math.round(biomassa(k))+'kg Size '+sizeUdang(k)+'</small></span><b>'+rupiah(totalBiaya(k))+'</b></div>'}).join('');
 [30,40,50,60,80,100].forEach(function(s){el('harga'+s).value=data.harga[s]});
 el('namaTambakInput').value=data.namaTambak;el('alamatTambakInput').value=data.alamatTambak;el('hpTambakInput').value=data.hpTambak;
+renderGrafik();
 }
 function riwayat(arr,fn){return '<div class="riwayat"><b>Riwayat:</b>'+(arr.length?arr.slice(-5).reverse().map(fn).join(''):'<div>Belum ada</div>')+'</div>'}
 function bukaKolam(id){
-kolamAktif=data.kolam.find(function(k){return k.id==id});var k=kolamAktif;if(!k)return;ancoKet='Habis';
+kolamAktif=data.kolam.find(function(k){return k.id==id});var k=kolamAktif;if(!k)return;
 ['dashboard','kolam','rekap','info','laporan','setting'].forEach(function(t){el('tab-'+t).classList.add('hidden')});el('detailKolam').classList.remove('hidden');
 var bio=biomassa(k),jp=doc(k.tglTebar)<=30?k.benur/100000*(2+doc(k.tglTebar)*.5):bio*.04;
 el('detailKolam').innerHTML=
@@ -179,7 +213,7 @@ function simpanPetugas(){kolamAktif.petugas=el('editPetugas').value;save();alert
 function simpanBenur(){kolamAktif.benur=Number(el('editBenur').value);save();bukaKolam(kolamAktif.id)}
 function simpanTgl(){kolamAktif.tglTebar=el('editTgl').value;save();bukaKolam(kolamAktif.id)}
 function selesai(p){save();alert(p+' tersimpan');bukaKolam(kolamAktif.id)}
-function catatPakan(){if(!el('pakanKg').value)return alert('Isi kg');kolamAktif.pakan.push({tgl:todayStr(),waktu:jamNow(),oleh:user.nama,kg:Number(el('pakanKg').value),harga:Number(el('pakanHarga').value||0)});if(el('pakanHarga').value)kolamAktif.biaya.push({tgl:todayStr(),jenis:'Pakan',jumlah:el('pakanKg').value*el('pakanHarga').value});selesai('Pakan')}
+function catatPakan(){if(!el('pakanKg').value)return alert('Isi kg');kolamAktif.pakan.push({tgl:todayStr(),waktu:jamNow(),oleh:user.nama,kg:Number(el('pakanKg').value)});if(el('pakanHarga').value)kolamAktif.biaya.push({tgl:todayStr(),jenis:'Pakan',jumlah:el('pakanKg').value*el('pakanHarga').value});selesai('Pakan')}
 function catatAnco(){var ket=el('ancoKeterangan').value;kolamAktif.anco.push({tgl:todayStr(),waktu:jamNow(),jam:el('ancoJam').value,oleh:el('ancoOleh').value,keterangan:ket});save();alert('Anco: '+ket);bukaKolam(kolamAktif.id)}
 function catatSampling(){if(!el('abwInput').value)return;kolamAktif.mati=Number(el('matiInput').value||0);kolamAktif.sampling.push({tgl:todayStr(),abw:Number(el('abwInput').value)});selesai('Sampling')}
 function catatAir(){kolamAktif.air.push({tgl:todayStr(),waktu:jamNow(),oleh:user.nama,ph:el('phInput').value,do:el('doInput').value,sal:el('salInput').value,suhu:el('suhuInput').value});selesai('Air')}
@@ -196,7 +230,7 @@ function downloadExcelSemua(){excelFile('VANAMEQU.xls',tabel('Kolam',['Kolam','P
 function downloadExcelRekap(){var t=el('rekapTgl').value,rows=[];data.kolam.forEach(function(k){k.anco.filter(function(a){return a.tgl==t}).forEach(function(a){rows.push([a.tgl,a.waktu,k.nama,k.petugas,a.oleh,a.jam,a.keterangan])})});excelFile('Rekap.xls',tabel('Anco',['Tgl','Jam','Kolam','Petugas','Dicek','Anco Jam','Keterangan'],rows))}
 function downloadExcelDetail(){downloadExcelRekap()}
 function tambahKolam(){var k=kolamBaru(Date.now(),el('namaKolamBaru').value||'Kolam '+(data.kolam.length+1));k.petugas=el('petugasBaru').value;k.luas=Number(el('luasBaru').value);k.kincir=Number(el('kincirBaru').value);k.tglTebar=el('tglTebarBaru').value||todayStr();k.benur=Number(el('benurBaru').value);data.kolam.push(k);save();renderAll();alert('Kolam tersimpan')}
-function saveHarga(){[30,40,50,60,80,100].forEach(function(s){data.harga[s]=Number(el('harga'+s).value)});save();alert('Tersimpan')}
+function saveHarga(){[30,40,50,60,80,100].forEach(function(s){data.harga[s]=Number(el('harga'+s).value)});save();renderAll();alert('Harga tersimpan, grafik terupdate')}
 function simpanTambak(){data.namaTambak=el('namaTambakInput').value;data.alamatTambak=el('alamatTambakInput').value;data.hpTambak=el('hpTambakInput').value;save();renderAll();alert('Tersimpan')}
 function gantiPin(){if(el('pinOwnerBaru').value)data.pinOwner=el('pinOwnerBaru').value;if(el('pinTeknisiBaru').value)data.pinTeknisi=el('pinTeknisiBaru').value;save();alert('PIN tersimpan')}
 function downloadBackup(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='backup-vanamequ.json';a.click()}
