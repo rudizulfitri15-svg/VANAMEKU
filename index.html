@@ -5,8 +5,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f0f9ff;padding-bottom:30px}
-.logo{font-family:Montserrat;font-weight:900;font-style:italic;letter-spacing:3px}
+.logo{font-family:Montserrat;font-weight:900;font-style:italic;letter-spacing:3px;-webkit-text-stroke:2px #082f49;text-shadow:3px 3px 0 #082f49,-2px -2px 0 #082f49,2px -2px 0 #082f49,-2px 2px 0 #082f49,0 4px 6px #0008}
 header{background:#0369a1;color:#fff;padding:20px 14px;text-align:center;position:sticky;top:0;z-index:10}header h1{margin:0;font-size:34px}
+.subjudul{font-style:italic;font-size:13px;margin:4px 10px 8px;line-height:1.4}
 .card{background:#fff;border-radius:14px;padding:14px;margin:12px;box-shadow:0 2px 8px #0002}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:12px}.tabs button{padding:10px 14px;border:0;border-radius:20px;background:#e0f2fe;color:#0369a1;font-weight:bold;white-space:nowrap}.tabs button.on{background:#0369a1;color:#fff}
 input,select,textarea{width:100%;padding:10px;border:1px solid #bae6fd;border-radius:10px;margin:5px 0}
@@ -21,7 +22,7 @@ input,select,textarea{width:100%;padding:10px;border:1px solid #bae6fd;border-ra
 label{font-size:12px;font-weight:bold;color:#0369a1}h2,h3{color:#0369a1}
 .riwayat{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:8px 12px;margin-top:8px}
 #loginPage{position:fixed;inset:0;background:#0369a1;display:flex;align-items:center;justify-content:center;z-index:99;padding:16px}
-.login-box{background:#fff;max-width:360px;width:100%;border-radius:20px;padding:28px;text-align:center}.login-box h1{color:#0369a1;font-size:36px;margin:0}
+.login-box{background:#fff;max-width:360px;width:100%;border-radius:20px;padding:28px;text-align:center}.login-box h1{color:#fff;font-size:36px;margin:0}
 .user-banner{background:#fef3c7;border:2px solid #f59e0b;border-radius:12px;padding:10px;margin:12px;text-align:center}
 .info{border-left:5px solid #dc2626;background:#fef2f2;padding:12px;border-radius:10px;margin:10px 0;line-height:1.5;font-size:14px}
 .sukses{border-left:5px solid #16a34a;background:#f0fdf4;padding:12px;border-radius:10px;margin:10px 0;line-height:1.5;font-size:14px}
@@ -36,13 +37,14 @@ label{font-size:12px;font-weight:bold;color:#0369a1}h2,h3{color:#0369a1}
 .bar-harga{width:92px;text-align:right;font-weight:bold}
 </style></head><body>
 
-<div id="loginPage"><div class="login-box"><h1 class="logo">VANAMEQU</h1><p>Aplikasi Tambak Udang Vaname</p>
+<div id="loginPage"><div class="login-box"><h1 class="logo">VANAMEQU</h1><p class="subjudul">Aplikasi Simple untuk membantu proses budidaya udang vaname</p>
 <p style="background:#fef3c7;padding:8px;border-radius:8px;font-size:12px">Owner 1234 | Teknisi 0000</p>
 <label>Nama Kamu</label><input id="namaLogin"><label>PIN</label><input id="pinLogin" type="password" maxlength="4">
 <button class="btn btn-biru" onclick="login()">MASUK</button></div></div>
 
 <header>
 <h1 class="logo">VANAMEQU</h1>
+<p class="subjudul">Aplikasi Simple untuk membantu proses budidaya udang vaname</p>
 <p id="headerTambak" style="margin:6px 0 2px;font-weight:bold;font-size:18px"></p>
 <p id="headerAlamatHp" style="margin:2px 10px;font-weight:900;font-size:15px;line-height:1.4"></p>
 <p id="tgl" style="font-size:11px;margin:6px 0 0"></p>
@@ -141,9 +143,7 @@ function kolamDefault(){var a=[];for(var i=1;i<=15;i++)a.push(kolamBaru(i,'Kolam
 function dataDefault(){return{namaTambak:'',alamatTambak:'',hpTambak:'',pinOwner:'1234',pinTeknisi:'0000',harga:{30:100000,40:90000,50:80000,60:73000,80:62000,100:52000},kolam:kolamDefault()}}
 function bacaData(){var m=localStorage.getItem('vanameku')||localStorage.getItem('vanamequ_backup');if(!m)return dataDefault();try{var d=JSON.parse(m);if(!d||!Array.isArray(d.kolam))return dataDefault();return d}catch(e){return dataDefault()}}
 var data=bacaData();
-data.namaTambak=data.namaTambak||'';
-data.alamatTambak=data.alamatTambak||'';
-data.hpTambak=data.hpTambak||'';
+data.namaTambak=data.namaTambak||'';data.alamatTambak=data.alamatTambak||'';data.hpTambak=data.hpTambak||'';
 data.pinOwner=data.pinOwner||'1234';data.pinTeknisi=data.pinTeknisi||'0000';
 if(!data.harga)data.harga={30:100000,40:90000,50:80000,60:73000,80:62000,100:52000};
 if(!Array.isArray(data.kolam))data.kolam=kolamDefault();
