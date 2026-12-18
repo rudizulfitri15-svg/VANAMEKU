@@ -6,7 +6,7 @@
 <style>
 *{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f0f9ff;padding-bottom:30px}
 .logo{font-family:Montserrat;font-weight:900;font-style:italic;letter-spacing:3px}
-header{background:#0369a1;color:#fff;padding:20px;text-align:center;position:sticky;top:0;z-index:10}header h1{margin:0;font-size:34px}
+header{background:#0369a1;color:#fff;padding:20px 14px;text-align:center;position:sticky;top:0;z-index:10}header h1{margin:0;font-size:34px}
 .card{background:#fff;border-radius:14px;padding:14px;margin:12px;box-shadow:0 2px 8px #0002}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:12px}.tabs button{padding:10px 14px;border:0;border-radius:20px;background:#e0f2fe;color:#0369a1;font-weight:bold;white-space:nowrap}.tabs button.on{background:#0369a1;color:#fff}
 input,select,textarea{width:100%;padding:10px;border:1px solid #bae6fd;border-radius:10px;margin:5px 0}
@@ -31,18 +31,17 @@ label{font-size:12px;font-weight:bold;color:#0369a1}h2,h3{color:#0369a1}
 </style></head><body>
 
 <div id="loginPage"><div class="login-box"><h1 class="logo">VANAMEQU</h1><p>Aplikasi Tambak Udang Vaname</p>
-<p id="loginTambakInfo" style="font-size:12px;color:#0369a1"></p>
 <p style="background:#fef3c7;padding:8px;border-radius:8px;font-size:12px">Owner 1234 | Teknisi 0000</p>
 <label>Nama Kamu</label><input id="namaLogin"><label>PIN</label><input id="pinLogin" type="password" maxlength="4">
 <button class="btn btn-biru" onclick="login()">MASUK</button></div></div>
 
 <header>
 <h1 class="logo">VANAMEQU</h1>
-<p id="headerTambak" style="margin:4px 0;font-weight:bold"></p>
-<p id="headerAlamat" style="margin:2px 0;font-size:13px"></p>
-<p id="headerHp" style="margin:2px 0;font-size:13px"></p>
-<p id="tgl" style="font-size:11px;margin:4px 0"></p>
+<p id="headerTambak" style="margin:6px 0 2px;font-weight:bold;font-size:18px"></p>
+<p id="headerAlamatHp" style="margin:2px 10px;font-weight:900;font-size:15px;line-height:1.4"></p>
+<p id="tgl" style="font-size:11px;margin:6px 0 0"></p>
 </header>
+
 <div class="user-banner">Login: <b id="userInfo"></b> <button onclick="logout()">LOGOUT</button></div>
 
 <div class="tabs">
@@ -54,7 +53,7 @@ label{font-size:12px;font-weight:bold;color:#0369a1}h2,h3{color:#0369a1}
 <button onclick="showTab('setting',this)">SETTING</button></div>
 
 <div id="tab-dashboard">
-<div class="card"><h3 id="dashNamaTambak"></h3><p id="dashAlamatHp"></p>
+<div class="card"><h3 id="dashNamaTambak"></h3>
 <div class="stat"><div>KOLAM<b id="statKolam"></b></div><div>BENUR<b id="statBenur"></b></div><div>PAKAN<b id="statPakan"></b></div></div>
 <button class="btn btn-excel" onclick="downloadExcelSemua()">DOWNLOAD EXCEL SEMUA DATA</button></div>
 <div class="card"><h3>Semua Kolam</h3><div class="grid" id="listKolamDashboard"></div></div></div>
@@ -65,10 +64,7 @@ label{font-size:12px;font-weight:bold;color:#0369a1}h2,h3{color:#0369a1}
 <div class="row"><input id="luasBaru" type="number" value="1000"><input id="kincirBaru" type="number" value="4"></div>
 <div class="row"><input id="tglTebarBaru" type="date"><input id="benurBaru" type="number" value="500000"></div>
 <button class="btn btn-biru" onclick="tambahKolam()">TAMBAH KOLAM</button></div>
-
-<div class="card"><h3>Daftar Kolam, Hapus & Reset</h3>
-<p style="font-size:12px;color:#64748b">HAPUS = kolam hilang dari daftar. RESET = data kolam dikosongkan buat siklus baru, kolamnya tetap ada.</p>
-<div id="listKolam"></div></div></div>
+<div class="card"><h3>Daftar Kolam, Hapus & Reset</h3><div id="listKolam"></div></div></div>
 
 <div id="detailKolam" class="hidden"></div>
 
@@ -102,7 +98,6 @@ label{font-size:12px;font-weight:bold;color:#0369a1}h2,h3{color:#0369a1}
 <button class="btn btn-abu" onclick="pulihkanCadangan()">PULIHKAN CADANGAN</button>
 <input type="file" accept=".json" onchange="restoreBackup(event)"></div>
 <div class="card bahaya"><h3 style="color:#dc2626">RESET SEMUA KOLAM</h3>
-<p style="font-size:13px">Semua kolam balik jadi 15 kolam kosong. Data pakan, anco, biaya semua hilang. Backup dulu sebelum reset!</p>
 <button class="btn btn-merah" onclick="resetSemuaKolam()">RESET SEMUA KE 15 KOLAM</button></div></div>
 
 <script>
@@ -114,144 +109,70 @@ function doc(t){return t?Math.max(0,Math.floor((new Date(todayStr())-new Date(t)
 function kolamBaru(id,nama){return{id:id,nama:nama,petugas:'',luas:1000,kincir:4,tglTebar:todayStr(),benur:500000,status:'Aktif',pakan:[],sampling:[],air:[],biaya:[],mati:0,anco:[],perawatan:[],panenParsial:[],kincirLog:[]}}
 function kolamDefault(){var a=[];for(var i=1;i<=15;i++)a.push(kolamBaru(i,'Kolam '+i));return a}
 function dataDefault(){return{namaTambak:'Tambak Vaname',alamatTambak:'',hpTambak:'',pinOwner:'1234',pinTeknisi:'0000',harga:{30:90000,40:80000,50:75000,60:70000,80:60000,100:50000},kolam:kolamDefault()}}
-function bacaData(){
-  var m=localStorage.getItem('vanameku')||localStorage.getItem('vanamequ_backup');
-  if(!m)return dataDefault();
-  try{var d=JSON.parse(m);if(!d||!Array.isArray(d.kolam))return dataDefault();return d}catch(e){return dataDefault()}
-}
+function bacaData(){var m=localStorage.getItem('vanameku')||localStorage.getItem('vanamequ_backup');if(!m)return dataDefault();try{var d=JSON.parse(m);if(!d||!Array.isArray(d.kolam))return dataDefault();return d}catch(e){return dataDefault()}}
 var data=bacaData();
 data.namaTambak=data.namaTambak||'Tambak Vaname';data.alamatTambak=data.alamatTambak||'';data.hpTambak=data.hpTambak||'';
 data.pinOwner=data.pinOwner||'1234';data.pinTeknisi=data.pinTeknisi||'0000';
 if(!data.harga)data.harga={30:90000,40:80000,50:75000,60:70000,80:60000,100:50000};
 if(!Array.isArray(data.kolam))data.kolam=kolamDefault();
-data.kolam.forEach(function(k){k.petugas=k.petugas||'';k.benur=Number(k.benur||500000);k.tglTebar=k.tglTebar||todayStr();
-['anco','perawatan','panenParsial','kincirLog','pakan','sampling','air','biaya'].forEach(function(f){if(!Array.isArray(k[f]))k[f]=[]})});
+data.kolam.forEach(function(k){k.petugas=k.petugas||'';k.benur=Number(k.benur||500000);k.tglTebar=k.tglTebar||todayStr();['anco','perawatan','panenParsial','kincirLog','pakan','sampling','air','biaya'].forEach(function(f){if(!Array.isArray(k[f]))k[f]=[]})});
 function save(){var t=JSON.stringify(data);localStorage.setItem('vanameku',t);localStorage.setItem('vanamequ_backup',t)}
 save();
 var user=null;try{user=JSON.parse(localStorage.getItem('vaname_user')||'null')}catch(e){}
 var kolamAktif=null,ancoKet='Habis';
 function el(id){return document.getElementById(id)}
-function login(){var n=el('namaLogin').value.trim(),p=el('pinLogin').value;if(!n)return alert('Isi nama');
-var r=p==data.pinOwner?'Owner':p==data.pinTeknisi?'Teknisi':'';if(!r)return alert('PIN salah');
-user={nama:n,role:r};localStorage.setItem('vaname_user',JSON.stringify(user));masuk()}
+function login(){var n=el('namaLogin').value.trim(),p=el('pinLogin').value;if(!n)return alert('Isi nama');var r=p==data.pinOwner?'Owner':p==data.pinTeknisi?'Teknisi':'';if(!r)return alert('PIN salah');user={nama:n,role:r};localStorage.setItem('vaname_user',JSON.stringify(user));masuk()}
 function masuk(){el('loginPage').style.display='none';el('userInfo').innerText=user.nama+' ('+user.role+')';el('rekapTgl').value=todayStr();renderAll()}
 function logout(){localStorage.removeItem('vaname_user');location.reload()}
-el('loginTambakInfo').innerText=data.namaTambak+' '+data.alamatTambak+' '+data.hpTambak;
-function showTab(id,b){['dashboard','kolam','rekap','info','laporan','setting'].forEach(function(t){el('tab-'+t).classList.add('hidden')});
-el('detailKolam').classList.add('hidden');el('tab-'+id).classList.remove('hidden');
-document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove('on')});if(b)b.classList.add('on');renderAll();if(id=='rekap')renderRekap()}
+function showTab(id,b){['dashboard','kolam','rekap','info','laporan','setting'].forEach(function(t){el('tab-'+t).classList.add('hidden')});el('detailKolam').classList.add('hidden');el('tab-'+id).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove('on')});if(b)b.classList.add('on');renderAll();if(id=='rekap')renderRekap()}
 function totalPakan(k){return k.pakan.reduce(function(a,p){return a+Number(p.kg||0)},0)}
 function totalBiaya(k){return k.biaya.reduce(function(a,b){return a+Number(b.jumlah||0)},0)}
 function lastS(k){return k.sampling[k.sampling.length-1]}
 function biomassa(k){return lastS(k)?(k.benur-(k.mati||0))*lastS(k).abw/1000:0}
 function sizeUdang(k){return lastS(k)?Math.round(1000/lastS(k).abw):'-'}
 function badgeAnco(ket){return ket=='Habis'?'<span class="badge badge-habis">Habis</span>':ket=='Sisa Sedikit'?'<span class="badge badge-sisa">Sisa Sedikit</span>':ket=='Tidak Habis'?'<span class="badge badge-tidak">Tidak Habis</span>':'<span class="badge">'+(ket||'-')+'</span>'}
-function pilihKeterangan(ket,btn){ancoKet=ket;document.querySelectorAll('.pilihan button').forEach(function(b){b.className=''});
-btn.className=ket=='Habis'?'pilih-habis':ket=='Sisa Sedikit'?'pilih-sisa':'pilih-tidak';el('ancoKeterangan').value=ket}
-
-/* HAPUS & RESET KOLAM */
-function hapusKolam(id){
-  var k=data.kolam.find(function(x){return x.id==id});if(!k)return;
-  if(!confirm('HAPUS '+k.nama+'?\nKolam ini hilang dari daftar beserta semua datanya.'))return;
-  if(!confirm('Yakin beneran hapus '+k.nama+'?'))return;
-  data.kolam=data.kolam.filter(function(x){return x.id!=id});
-  save();el('detailKolam').classList.add('hidden');el('tab-kolam').classList.remove('hidden');renderAll();
-  alert(k.nama+' sudah dihapus. Sisa '+data.kolam.length+' kolam.');
-}
-function resetKolam(id){
-  var k=data.kolam.find(function(x){return x.id==id});if(!k)return;
-  if(!confirm('RESET '+k.nama+'?\nPakan, anco, sampling, air, biaya, perawatan, panen dikosongkan.\nNama kolam & petugas tetap.'))return;
-  k.pakan=[];k.anco=[];k.sampling=[];k.air=[];k.biaya=[];k.perawatan=[];k.panenParsial=[];k.kincirLog=[];k.mati=0;k.tglTebar=todayStr();k.status='Aktif';
-  save();renderAll();
-  if(kolamAktif&&kolamAktif.id==id)bukaKolam(id);
-  alert(k.nama+' sudah direset, siap siklus baru DOC 1.');
-}
-function resetSemuaKolam(){
-  if(!confirm('RESET SEMUA KOLAM?\nBalik ke 15 kolam kosong, semua data hilang!'))return;
-  if(!confirm('Sudah backup? Klik OK kalau yakin reset semua.'))return;
-  data.kolam=kolamDefault();save();renderAll();alert('Semua kolam direset ke 15 kolam.');
-}
-
+function pilihKeterangan(ket,btn){ancoKet=ket;document.querySelectorAll('.pilihan button').forEach(function(b){b.className=''});btn.className=ket=='Habis'?'pilih-habis':ket=='Sisa Sedikit'?'pilih-sisa':'pilih-tidak';el('ancoKeterangan').value=ket}
+function hapusKolam(id){var k=data.kolam.find(function(x){return x.id==id});if(!k)return;if(!confirm('HAPUS '+k.nama+'?'))return;if(!confirm('Yakin hapus '+k.nama+'?'))return;data.kolam=data.kolam.filter(function(x){return x.id!=id});save();el('detailKolam').classList.add('hidden');el('tab-kolam').classList.remove('hidden');renderAll();alert(k.nama+' dihapus')}
+function resetKolam(id){var k=data.kolam.find(function(x){return x.id==id});if(!k)return;if(!confirm('RESET '+k.nama+'? Data dikosongkan buat siklus baru.'))return;k.pakan=[];k.anco=[];k.sampling=[];k.air=[];k.biaya=[];k.perawatan=[];k.panenParsial=[];k.kincirLog=[];k.mati=0;k.tglTebar=todayStr();save();renderAll();if(kolamAktif&&kolamAktif.id==id)bukaKolam(id);alert(k.nama+' sudah direset')}
+function resetSemuaKolam(){if(!confirm('RESET SEMUA ke 15 kolam kosong?'))return;data.kolam=kolamDefault();save();renderAll();alert('Sudah direset')}
 function renderAll(){
-  el('tgl').innerText=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  el('headerTambak').innerText=data.namaTambak;
-el('headerAlamat').innerText=data.alamatTambak||'';
-el('headerHp').innerText=data.hpTambak?('HP: '+data.hpTambak):'';
-  el('dashAlamatHp').innerHTML=data.alamatTambak+'<br>'+data.hpTambak;
-  el('statKolam').innerText=data.kolam.length;
-  el('statBenur').innerText=angka(data.kolam.reduce(function(a,k){return a+Number(k.benur)},0));
-  el('statPakan').innerText=angka(data.kolam.reduce(function(a,k){return a+totalPakan(k)},0))+' kg';
-  el('listKolamDashboard').innerHTML=data.kolam.length?data.kolam.map(function(k){
-    var a=k.anco[k.anco.length-1];
-    return '<div class="kolam" onclick="bukaKolam('+k.id+')"><b>'+k.nama+'</b><br><span class="badge">DOC '+doc(k.tglTebar)+'</span> <span class="badge badge-petugas">'+(k.petugas||'Belum ada petugas')+'</span>'+(a?'<br>Anco: '+badgeAnco(a.keterangan):'')+'<br><small>Benur '+angka(k.benur)+'<br>Pakan '+angka(totalPakan(k))+' kg</small></div>';
-  }).join(''):'<p>Belum ada kolam. Tambah di menu KOLAM.</p>';
-  el('listKolam').innerHTML=data.kolam.length?data.kolam.map(function(k){
-    return '<div class="item"><span><b>'+k.nama+'</b><br><small>Petugas '+(k.petugas||'-')+' | DOC '+doc(k.tglTebar)+'</small></span>'+
-    '<span style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end">'+
-    '<button class="btn btn-biru btn-kecil" onclick="bukaKolam('+k.id+')">BUKA</button>'+
-    '<button class="btn btn-orange btn-kecil" onclick="resetKolam('+k.id+')">RESET</button>'+
-    '<button class="btn btn-merah btn-kecil" onclick="hapusKolam('+k.id+')">HAPUS</button></span></div>';
-  }).join(''):'<p>Belum ada kolam.</p>';
-  el('laporan').innerHTML=data.kolam.map(function(k){return '<div class="item"><span><b>'+k.nama+'</b> DOC '+doc(k.tglTebar)+'<br><small>'+(k.petugas||'-')+' Biomassa '+Math.round(biomassa(k))+'kg Size '+sizeUdang(k)+'</small></span><b>'+rupiah(totalBiaya(k))+'</b></div>'}).join('');
-  [30,40,50,60,80,100].forEach(function(s){el('harga'+s).value=data.harga[s]});
-  el('namaTambakInput').value=data.namaTambak;el('alamatTambakInput').value=data.alamatTambak;el('hpTambakInput').value=data.hpTambak;
+el('tgl').innerText=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+el('headerTambak').innerText=data.namaTambak;
+el('headerAlamatHp').innerHTML=(data.alamatTambak||'')+(data.hpTambak?'<br>'+data.hpTambak:'');
+el('dashNamaTambak').innerText=data.namaTambak;
+el('statKolam').innerText=data.kolam.length;
+el('statBenur').innerText=angka(data.kolam.reduce(function(a,k){return a+Number(k.benur)},0));
+el('statPakan').innerText=angka(data.kolam.reduce(function(a,k){return a+totalPakan(k)},0))+' kg';
+el('listKolamDashboard').innerHTML=data.kolam.length?data.kolam.map(function(k){var a=k.anco[k.anco.length-1];return '<div class="kolam" onclick="bukaKolam('+k.id+')"><b>'+k.nama+'</b><br><span class="badge">DOC '+doc(k.tglTebar)+'</span> <span class="badge badge-petugas">'+(k.petugas||'Belum ada petugas')+'</span>'+(a?'<br>Anco: '+badgeAnco(a.keterangan):'')+'<br><small>Benur '+angka(k.benur)+'<br>Pakan '+angka(totalPakan(k))+' kg</small></div>'}).join(''):'<p>Belum ada kolam</p>';
+el('listKolam').innerHTML=data.kolam.map(function(k){return '<div class="item"><span><b>'+k.nama+'</b><br><small>Petugas '+(k.petugas||'-')+' DOC '+doc(k.tglTebar)+'</small></span><span style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end"><button class="btn btn-biru btn-kecil" onclick="bukaKolam('+k.id+')">BUKA</button><button class="btn btn-orange btn-kecil" onclick="resetKolam('+k.id+')">RESET</button><button class="btn btn-merah btn-kecil" onclick="hapusKolam('+k.id+')">HAPUS</button></span></div>'}).join('');
+el('laporan').innerHTML=data.kolam.map(function(k){return '<div class="item"><span><b>'+k.nama+'</b> DOC '+doc(k.tglTebar)+'<br><small>'+(k.petugas||'-')+' Biomassa '+Math.round(biomassa(k))+'kg Size '+sizeUdang(k)+'</small></span><b>'+rupiah(totalBiaya(k))+'</b></div>'}).join('');
+[30,40,50,60,80,100].forEach(function(s){el('harga'+s).value=data.harga[s]});
+el('namaTambakInput').value=data.namaTambak;el('alamatTambakInput').value=data.alamatTambak;el('hpTambakInput').value=data.hpTambak;
 }
 function riwayat(arr,fn){return '<div class="riwayat"><b>Riwayat:</b>'+(arr.length?arr.slice(-5).reverse().map(fn).join(''):'<div>Belum ada</div>')+'</div>'}
 function bukaKolam(id){
-  kolamAktif=data.kolam.find(function(k){return k.id==id});var k=kolamAktif;if(!k)return;ancoKet='Habis';
-  ['dashboard','kolam','rekap','info','laporan','setting'].forEach(function(t){el('tab-'+t).classList.add('hidden')});
-  el('detailKolam').classList.remove('hidden');
-  var bio=biomassa(k),jp=doc(k.tglTebar)<=30?k.benur/100000*(2+doc(k.tglTebar)*.5):bio*.04;
-  el('detailKolam').innerHTML=
-  '<div class="card"><button class="btn btn-abu" onclick="kembali()">KEMBALI</button><h2>'+k.nama+' DOC '+doc(k.tglTebar)+'</h2>'+
-  '<span class="badge badge-petugas">Petugas: '+(k.petugas||'Belum ada')+'</span>'+
-  '<div class="stat"><div>BENUR<b>'+angka(k.benur)+'</b></div><div>BIOMASSA<b>'+Math.round(bio)+'kg</b></div><div>SIZE<b>'+sizeUdang(k)+'</b></div></div>'+
-  '<label>Petugas Kolam</label><div class="row"><input id="editPetugas" value="'+(k.petugas||'')+'"><button class="btn btn-biru" onclick="simpanPetugas()">SIMPAN</button></div>'+
-  '<label>Benur</label><div class="row"><input id="editBenur" type="number" value="'+k.benur+'"><button class="btn btn-biru" onclick="simpanBenur()">SIMPAN</button></div>'+
-  '<label>Tgl Tebar</label><div class="row"><input id="editTgl" type="date" value="'+k.tglTebar+'"><button class="btn btn-biru" onclick="simpanTgl()">SIMPAN</button></div></div>'+
-
-  '<div class="card"><h3>Pakan '+jp.toFixed(1)+' kg/hari</h3><div class="row"><input id="pakanKg" type="number" placeholder="Kg"><input id="pakanHarga" type="number" placeholder="Harga/kg"></div>'+
-  '<button class="btn btn-hijau" onclick="catatPakan()">SIMPAN PAKAN</button>'+
-  riwayat(k.pakan,function(p){return '<div class="item"><span>'+p.tgl+' '+(p.oleh||'')+'</span><b>'+p.kg+' kg</b></div>'})+'</div>'+
-
-  '<div class="card" style="border:2px solid #f97316"><h3>Cek Anco</h3><label>Nama Pengecek</label><input id="ancoOleh" value="'+user.nama+'">'+
-  '<label>Habis berapa jam?</label><select id="ancoJam"><option value="1">1 jam</option><option value="1.5">1.5 jam</option><option value="2">2 jam</option><option value="3">3 jam</option><option value="0">Belum habis</option></select>'+
-  '<label>Keterangan</label><div class="pilihan">'+
-  '<button class="pilih-habis" onclick="pilihKeterangan(\'Habis\',this)">Habis</button>'+
-  '<button onclick="pilihKeterangan(\'Sisa Sedikit\',this)">Sisa Sedikit</button>'+
-  '<button onclick="pilihKeterangan(\'Tidak Habis\',this)">Tidak Habis</button></div>'+
-  '<select id="ancoKeterangan"><option>Habis</option><option>Sisa Sedikit</option><option>Tidak Habis</option></select>'+
-  '<button class="btn btn-orange" onclick="catatAnco()">SIMPAN ANCO</button>'+
-  riwayat(k.anco,function(a){return '<div class="item"><span>'+a.tgl+' '+a.waktu+'<br><small>'+a.oleh+' '+a.jam+' jam</small></span>'+badgeAnco(a.keterangan)+'</div>'})+'</div>'+
-
-  '<div class="card"><h3>Sampling</h3><input id="abwInput" type="number" step="0.1" placeholder="ABW"><input id="matiInput" type="number" value="'+(k.mati||0)+'">'+
-  '<button class="btn btn-orange" onclick="catatSampling()">SIMPAN</button>'+
-  riwayat(k.sampling,function(s){return '<div class="item"><span>'+s.tgl+'</span><b>'+s.abw+' gr</b></div>'})+'</div>'+
-
-  '<div class="card"><h3>Kualitas Air</h3><div class="row"><input id="phInput" placeholder="pH"><input id="doInput" placeholder="DO"></div><div class="row"><input id="salInput" placeholder="Salinitas"><input id="suhuInput" placeholder="Suhu"></div>'+
-  '<button class="btn btn-biru" onclick="catatAir()">SIMPAN AIR</button>'+
-  riwayat(k.air,function(a){return '<div class="item"><span>'+a.tgl+'</span><b>pH '+a.ph+' DO '+a.do+'</b></div>'})+'</div>'+
-
-  '<div class="card"><h3>Perawatan</h3><select id="rawatJenis"><option>Probiotik</option><option>Kapur/Dolomit</option><option>Vitamin C</option><option>Mineral</option><option>Sipon</option></select><input id="rawatCatatan" placeholder="Catatan">'+
-  '<button class="btn btn-biru" onclick="catatRawat()">SIMPAN</button>'+
-  riwayat(k.perawatan,function(p){return '<div class="item"><span>'+p.tgl+' '+p.jenis+' '+(p.catatan||'')+'</span></div>'})+'</div>'+
-
-  '<div class="card"><h3>Kincir</h3><div class="row"><input id="kincirJam" type="number" placeholder="Jam"><input id="kincirBiaya" type="number" placeholder="Biaya"></div>'+
-  '<button class="btn btn-biru" onclick="catatKincir()">SIMPAN KINCIR</button>'+
-  riwayat(k.kincirLog,function(x){return '<div class="item"><span>'+x.tgl+'</span><b>'+x.jam+' jam '+rupiah(x.biaya)+'</b></div>'})+'</div>'+
-
-  '<div class="card"><h3>Biaya</h3><select id="biayaJenis"><option>Benur</option><option>Pakan</option><option>Listrik/Solar</option><option>Karyawan</option></select><input id="biayaJumlah" type="number" placeholder="Rp">'+
-  '<button class="btn btn-merah" onclick="catatBiaya()">SIMPAN BIAYA</button>'+
-  riwayat(k.biaya,function(b){return '<div class="item"><span>'+b.tgl+' '+b.jenis+'</span><b>'+rupiah(b.jumlah)+'</b></div>'})+'</div>'+
-
-  '<div class="card"><h3>Panen</h3><div class="row"><input id="panenKg" type="number" placeholder="Kg"><input id="panenHarga" type="number" placeholder="Harga"></div>'+
-  '<div class="row"><button class="btn btn-orange" onclick="panenParsial()">PANEN PARSIAL</button><button class="btn btn-hijau" onclick="hitungPanen()">HITUNG</button></div>'+
-  riwayat(k.panenParsial,function(p){return '<div class="item"><span>'+p.tgl+' '+p.kg+'kg</span><b>'+rupiah(p.kg*p.harga)+'</b></div>'})+'<div id="hasilPanen"></div></div>'+
-
-  '<div class="card bahaya"><h3 style="color:#dc2626">Reset & Hapus Kolam Ini</h3>'+
-  '<button class="btn btn-orange" onclick="resetKolam('+k.id+')">RESET '+k.nama+' (Siklus Baru)</button>'+
-  '<button class="btn btn-merah" onclick="hapusKolam('+k.id+')">HAPUS '+k.nama+'</button></div>';
-  window.scrollTo(0,0);
+kolamAktif=data.kolam.find(function(k){return k.id==id});var k=kolamAktif;if(!k)return;ancoKet='Habis';
+['dashboard','kolam','rekap','info','laporan','setting'].forEach(function(t){el('tab-'+t).classList.add('hidden')});el('detailKolam').classList.remove('hidden');
+var bio=biomassa(k),jp=doc(k.tglTebar)<=30?k.benur/100000*(2+doc(k.tglTebar)*.5):bio*.04;
+el('detailKolam').innerHTML=
+'<div class="card"><button class="btn btn-abu" onclick="kembali()">KEMBALI</button><h2>'+k.nama+' DOC '+doc(k.tglTebar)+'</h2><span class="badge badge-petugas">Petugas: '+(k.petugas||'Belum ada')+'</span>'+
+'<div class="stat"><div>BENUR<b>'+angka(k.benur)+'</b></div><div>BIOMASSA<b>'+Math.round(bio)+'kg</b></div><div>SIZE<b>'+sizeUdang(k)+'</b></div></div>'+
+'<label>Petugas</label><div class="row"><input id="editPetugas" value="'+(k.petugas||'')+'"><button class="btn btn-biru" onclick="simpanPetugas()">SIMPAN</button></div>'+
+'<label>Benur</label><div class="row"><input id="editBenur" type="number" value="'+k.benur+'"><button class="btn btn-biru" onclick="simpanBenur()">SIMPAN</button></div>'+
+'<label>Tgl Tebar</label><div class="row"><input id="editTgl" type="date" value="'+k.tglTebar+'"><button class="btn btn-biru" onclick="simpanTgl()">SIMPAN</button></div></div>'+
+'<div class="card"><h3>Pakan '+jp.toFixed(1)+' kg/hari</h3><div class="row"><input id="pakanKg" type="number" placeholder="Kg"><input id="pakanHarga" type="number" placeholder="Harga/kg"></div><button class="btn btn-hijau" onclick="catatPakan()">SIMPAN PAKAN</button>'+riwayat(k.pakan,function(p){return '<div class="item"><span>'+p.tgl+' '+(p.oleh||'')+'</span><b>'+p.kg+' kg</b></div>'})+'</div>'+
+'<div class="card" style="border:2px solid #f97316"><h3>Cek Anco</h3><input id="ancoOleh" value="'+user.nama+'"><select id="ancoJam"><option value="1">1 jam</option><option value="1.5">1.5 jam</option><option value="2">2 jam</option><option value="3">3 jam</option><option value="0">Belum habis</option></select>'+
+'<div class="pilihan"><button class="pilih-habis" onclick="pilihKeterangan(\'Habis\',this)">Habis</button><button onclick="pilihKeterangan(\'Sisa Sedikit\',this)">Sisa Sedikit</button><button onclick="pilihKeterangan(\'Tidak Habis\',this)">Tidak Habis</button></div>'+
+'<select id="ancoKeterangan"><option>Habis</option><option>Sisa Sedikit</option><option>Tidak Habis</option></select><button class="btn btn-orange" onclick="catatAnco()">SIMPAN ANCO</button>'+
+riwayat(k.anco,function(a){return '<div class="item"><span>'+a.tgl+' '+a.waktu+'<br><small>'+a.oleh+' '+a.jam+' jam</small></span>'+badgeAnco(a.keterangan)+'</div>'})+'</div>'+
+'<div class="card"><h3>Sampling</h3><input id="abwInput" type="number" step="0.1" placeholder="ABW"><input id="matiInput" type="number" value="'+(k.mati||0)+'"><button class="btn btn-orange" onclick="catatSampling()">SIMPAN</button>'+riwayat(k.sampling,function(s){return '<div class="item"><span>'+s.tgl+'</span><b>'+s.abw+' gr</b></div>'})+'</div>'+
+'<div class="card"><h3>Kualitas Air</h3><div class="row"><input id="phInput" placeholder="pH"><input id="doInput" placeholder="DO"></div><div class="row"><input id="salInput" placeholder="Salinitas"><input id="suhuInput" placeholder="Suhu"></div><button class="btn btn-biru" onclick="catatAir()">SIMPAN AIR</button>'+riwayat(k.air,function(a){return '<div class="item"><span>'+a.tgl+'</span><b>pH '+a.ph+' DO '+a.do+'</b></div>'})+'</div>'+
+'<div class="card"><h3>Perawatan</h3><select id="rawatJenis"><option>Probiotik</option><option>Kapur/Dolomit</option><option>Vitamin C</option><option>Mineral</option><option>Sipon</option></select><input id="rawatCatatan" placeholder="Catatan"><button class="btn btn-biru" onclick="catatRawat()">SIMPAN</button>'+riwayat(k.perawatan,function(p){return '<div class="item"><span>'+p.tgl+' '+p.jenis+' '+(p.catatan||'')+'</span></div>'})+'</div>'+
+'<div class="card"><h3>Kincir</h3><div class="row"><input id="kincirJam" type="number" placeholder="Jam"><input id="kincirBiaya" type="number" placeholder="Biaya"></div><button class="btn btn-biru" onclick="catatKincir()">SIMPAN KINCIR</button>'+riwayat(k.kincirLog,function(x){return '<div class="item"><span>'+x.tgl+'</span><b>'+x.jam+' jam '+rupiah(x.biaya)+'</b></div>'})+'</div>'+
+'<div class="card"><h3>Biaya</h3><select id="biayaJenis"><option>Benur</option><option>Pakan</option><option>Listrik/Solar</option><option>Karyawan</option></select><input id="biayaJumlah" type="number" placeholder="Rp"><button class="btn btn-merah" onclick="catatBiaya()">SIMPAN BIAYA</button>'+riwayat(k.biaya,function(b){return '<div class="item"><span>'+b.tgl+' '+b.jenis+'</span><b>'+rupiah(b.jumlah)+'</b></div>'})+'</div>'+
+'<div class="card"><h3>Panen</h3><div class="row"><input id="panenKg" type="number" placeholder="Kg"><input id="panenHarga" type="number" placeholder="Harga"></div><div class="row"><button class="btn btn-orange" onclick="panenParsial()">PANEN PARSIAL</button><button class="btn btn-hijau" onclick="hitungPanen()">HITUNG</button></div>'+riwayat(k.panenParsial,function(p){return '<div class="item"><span>'+p.tgl+' '+p.kg+'kg</span><b>'+rupiah(p.kg*p.harga)+'</b></div>'})+'<div id="hasilPanen"></div></div>'+
+'<div class="card bahaya"><h3 style="color:#dc2626">Reset & Hapus</h3><button class="btn btn-orange" onclick="resetKolam('+k.id+')">RESET '+k.nama+'</button><button class="btn btn-merah" onclick="hapusKolam('+k.id+')">HAPUS '+k.nama+'</button></div>';
+window.scrollTo(0,0);
 }
 function kembali(){el('detailKolam').classList.add('hidden');el('tab-dashboard').classList.remove('hidden');renderAll()}
 function simpanPetugas(){kolamAktif.petugas=el('editPetugas').value;save();alert('Tersimpan');bukaKolam(kolamAktif.id)}
@@ -267,11 +188,7 @@ function catatKincir(){kolamAktif.kincirLog.push({tgl:todayStr(),jam:el('kincirJ
 function catatBiaya(){if(!el('biayaJumlah').value)return;kolamAktif.biaya.push({tgl:todayStr(),jenis:el('biayaJenis').value,jumlah:Number(el('biayaJumlah').value)});selesai('Biaya')}
 function panenParsial(){if(!el('panenKg').value||!el('panenHarga').value)return alert('Isi kg & harga');kolamAktif.panenParsial.push({tgl:todayStr(),kg:Number(el('panenKg').value),harga:Number(el('panenHarga').value)});selesai('Panen')}
 function hitungPanen(){var omzet=Number(el('panenKg').value||0)*Number(el('panenHarga').value||0)+kolamAktif.panenParsial.reduce(function(a,p){return a+p.kg*p.harga},0);el('hasilPanen').innerHTML='<b>Omzet '+rupiah(omzet)+' Biaya '+rupiah(totalBiaya(kolamAktif))+'</b>'}
-function renderRekap(){var t=el('rekapTgl').value||todayStr();
-el('rekapIsi').innerHTML=data.kolam.map(function(k){var kg=k.pakan.filter(function(p){return p.tgl==t}).reduce(function(a,p){return a+Number(p.kg)},0);return kg?'<div class="item"><span>'+k.nama+'</span><b>'+kg+'kg</b></div>':''}).join('')||'Belum ada';
-var anco=[];data.kolam.forEach(function(k){k.anco.filter(function(a){return a.tgl==t}).forEach(function(a){anco.push('<div class="item"><span><b>'+k.nama+'</b> '+a.waktu+'<br><small>'+a.oleh+' '+a.jam+' jam</small></span>'+badgeAnco(a.keterangan)+'</div>')})});
-el('rekapAnco').innerHTML=anco.join('')||'Belum ada';
-el('rekapPetugas').innerHTML=data.kolam.map(function(k){return '<div class="item"><b>'+k.nama+'</b><span>'+(k.petugas||'-')+'</span></div>'}).join('')}
+function renderRekap(){var t=el('rekapTgl').value||todayStr();el('rekapIsi').innerHTML=data.kolam.map(function(k){var kg=k.pakan.filter(function(p){return p.tgl==t}).reduce(function(a,p){return a+Number(p.kg)},0);return kg?'<div class="item"><span>'+k.nama+'</span><b>'+kg+'kg</b></div>':''}).join('')||'Belum ada';var anco=[];data.kolam.forEach(function(k){k.anco.filter(function(a){return a.tgl==t}).forEach(function(a){anco.push('<div class="item"><span><b>'+k.nama+'</b> '+a.waktu+'<br><small>'+a.oleh+' '+a.jam+' jam</small></span>'+badgeAnco(a.keterangan)+'</div>')})});el('rekapAnco').innerHTML=anco.join('')||'Belum ada';el('rekapPetugas').innerHTML=data.kolam.map(function(k){return '<div class="item"><b>'+k.nama+'</b><span>'+(k.petugas||'-')+'</span></div>'}).join('')}
 function kirimRekapWA(){var t=el('rekapTgl').value,txt='REKAP VANAMEQU\n'+data.namaTambak+'\n'+t+'\n';data.kolam.forEach(function(k){k.anco.filter(function(a){return a.tgl==t}).forEach(function(a){txt+=k.nama+': '+a.keterangan+', '+a.jam+' jam, '+a.oleh+'\n'})});window.open('https://wa.me/?text='+encodeURIComponent(txt))}
 function tabel(j,h,r){return '<h2>'+j+'</h2><table border="1"><tr>'+h.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr>'+r.map(function(x){return '<tr>'+x.map(function(c){return '<td>'+(c==null?'':c)+'</td>'}).join('')+'</tr>'}).join('')+'</table>'}
 function excelFile(n,isi){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff<html><head><meta charset="UTF-8"></head><body>'+isi+'</body></html>'],{type:'application/vnd.ms-excel'}));a.download=n;a.click()}
