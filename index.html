@@ -36,7 +36,13 @@ label{font-size:12px;font-weight:bold;color:#0369a1}h2,h3{color:#0369a1}
 <label>Nama Kamu</label><input id="namaLogin"><label>PIN</label><input id="pinLogin" type="password" maxlength="4">
 <button class="btn btn-biru" onclick="login()">MASUK</button></div></div>
 
-<header><h1 class="logo">VANAMEQU</h1><p id="headerTambak"></p><p id="tgl" style="font-size:11px"></p></header>
+<header>
+<h1 class="logo">VANAMEQU</h1>
+<p id="headerTambak" style="margin:4px 0;font-weight:bold"></p>
+<p id="headerAlamat" style="margin:2px 0;font-size:13px"></p>
+<p id="headerHp" style="margin:2px 0;font-size:13px"></p>
+<p id="tgl" style="font-size:11px;margin:4px 0"></p>
+</header>
 <div class="user-banner">Login: <b id="userInfo"></b> <button onclick="logout()">LOGOUT</button></div>
 
 <div class="tabs">
@@ -168,7 +174,9 @@ function resetSemuaKolam(){
 
 function renderAll(){
   el('tgl').innerText=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  el('headerTambak').innerText=data.namaTambak;el('dashNamaTambak').innerText=data.namaTambak;
+  el('headerTambak').innerText=data.namaTambak;
+el('headerAlamat').innerText=data.alamatTambak||'';
+el('headerHp').innerText=data.hpTambak?('HP: '+data.hpTambak):'';
   el('dashAlamatHp').innerHTML=data.alamatTambak+'<br>'+data.hpTambak;
   el('statKolam').innerText=data.kolam.length;
   el('statBenur').innerText=angka(data.kolam.reduce(function(a,k){return a+Number(k.benur)},0));
